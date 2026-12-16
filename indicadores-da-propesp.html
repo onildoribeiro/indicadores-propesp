@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Indicadores da PROPESP — Unitins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#082a4a; --navy2:#0b3a66; --navy3:#062038;
+  --amber:#f5a800; --orange:#f2760a;
+  --bg:#eef2f6; --surface:#ffffff; --surface2:#f4f7fa;
+  --ink:#12283d; --muted:#5a6f82; --line:#d8e2ec;
+  --bar:#0b4f8a; --bar2:#f5a800; --bar3:#f2760a; --bar4:#7fb0d6; --bar5:#1a7f64;
+  --shadow:0 10px 30px rgba(8,42,74,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#081826; --surface:#0e2a44; --surface2:#0a233a;
+    --ink:#eef5fb; --muted:#a9bfd2; --line:#1e4266;
+    --bar:#4da3e0; --bar4:#2c6aa3; --bar5:#2fae8c;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.num,.sigla{font-family:"Archivo",system-ui,sans-serif}
+button{font:inherit;cursor:pointer;min-height:44px}
+a{color:inherit}
+.hero{background:linear-gradient(135deg,var(--navy3) 0%,var(--navy) 55%,var(--navy2) 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:56px solid rgba(245,168,0,.16);pointer-events:none}
+.hero::before{content:"";position:absolute;right:90px;bottom:-190px;width:300px;height:300px;border-radius:50%;border:34px solid rgba(255,255,255,.06);pointer-events:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.topbar{display:flex;align-items:center;gap:14px;padding:18px 0 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:52px;height:52px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none;padding:5px}
+.mark img{max-width:100%;max-height:100%;display:block}
+.footlogo{background:#fff;border-radius:14px;padding:10px 14px;display:inline-block;margin-bottom:14px}
+.footlogo img{width:118px;height:auto;display:block}
+.brand b{display:block;font-family:"Archivo";font-size:17px;letter-spacing:.06em}
+.brand span{font-size:12.5px;color:#bcd2e6}
+.topbar .spacer{flex:1}
+.chip{border:1px solid rgba(255,255,255,.35);color:#e8f1f9;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600}
+.chip.amber{background:var(--amber);border-color:var(--amber);color:var(--navy3)}
+.hero-main{padding:38px 0 8px;max-width:780px}
+.eyebrow{color:var(--amber);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+h1{margin:0;font-size:clamp(34px,6vw,58px);line-height:1.02;font-weight:900;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--amber)}
+.hero-main p.lead{color:#cfe0ef;font-size:clamp(15px,2.4vw,18px);line-height:1.55;margin:16px 0 0;max-width:660px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);border-radius:16px;overflow:hidden;margin:30px 0 34px}
+.hero-stats>div{background:rgba(6,32,56,.55);padding:18px 18px 16px}
+.hero-stats .num{font-size:clamp(24px,4vw,36px);font-weight:900;color:#fff;line-height:1}
+.hero-stats .num small{font-size:.55em;color:var(--amber)}
+.hero-stats p{margin:7px 0 0;font-size:12.5px;line-height:1.4;color:#bcd2e6}
+.tabsbar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(8,42,74,.06)}
+.tabs{display:flex;gap:8px;padding:12px 0;flex-wrap:wrap;align-items:center}
+.tab{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+.tab .dot{width:9px;height:9px;border-radius:50%;background:var(--c,#999);flex:none}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible,.cardbtn:focus-visible,.subnav a:focus-visible,.search input:focus-visible,.search button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.search{display:flex;gap:8px;margin-left:auto}
+.search input{font:inherit;font-size:14px;padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface2);color:var(--ink);min-height:44px;width:210px}
+.search button{border:none;background:var(--amber);color:var(--navy3);font-weight:800;border-radius:999px;padding:10px 18px;font-size:14px}
+.search-msg{font-size:13px;color:var(--orange);font-weight:700;padding:0 0 10px;display:none}
+main{padding:34px 0 10px}
+section.panel{display:none}
+section.panel.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sec-head{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.sec-head .sigla{font-size:clamp(30px,5vw,44px);font-weight:900;line-height:1;color:var(--navy)}
+@media (prefers-color-scheme:dark){.sec-head .sigla{color:#fff}}
+.sec-head .sigla span{color:var(--orange)}
+.sec-head h2{margin:4px 0 0;font-size:clamp(18px,3vw,24px);font-weight:700}
+.sec-head p{margin:6px 0 0;color:var(--muted);max-width:660px;line-height:1.5;font-size:15px}
+.period{margin-left:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--muted);text-align:right}
+.period b{display:block;color:var(--ink);font-size:15px}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.subnav a{text-decoration:none;font-size:13px;font-weight:700;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px}
+.subnav a:hover{border-color:var(--amber)}
+.grid5{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.ucard{grid-column:span 2;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ucard::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--c)}
+.ucard:nth-child(4),.ucard:nth-child(5){grid-column:span 3}
+.ucard .sigla{font-size:28px;font-weight:900}
+.ucard h3{margin:2px 0 0;font-size:16px}
+.ucard .per{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:4px}
+.ucard ul{list-style:none;margin:16px 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:9px}
+.ucard li{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--muted)}
+.ucard li b{color:var(--ink);font-family:"Archivo";font-size:15px;white-space:nowrap;text-align:right}
+.cardbtn{margin-top:auto;align-self:flex-start;border:none;background:var(--navy);color:#fff;font-weight:700;border-radius:10px;padding:11px 18px;font-size:14px}
+.cardbtn:hover{background:var(--navy2)}
+.cardbtn::after{content:" →";color:var(--amber);font-weight:900}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.kpis.c3{grid-template-columns:repeat(3,1fr)}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.kpi .num{font-size:clamp(23px,3.4vw,33px);font-weight:900;line-height:1.08;overflow-wrap:anywhere}
+.kpi .num small{font-size:.5em;color:var(--orange)}
+.kpi p{margin:7px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.kpi .delta{display:inline-block;margin-top:9px;font-size:12px;font-weight:700;background:#fdf0d3;color:#8a5a00;border-radius:999px;padding:3px 9px}
+@media (prefers-color-scheme:dark){.kpi .delta{background:#3d2f08;color:#f5c04a}}
+.kpi.hero-kpi{background:var(--navy);border-color:var(--navy);color:#fff}
+.kpi.hero-kpi p{color:#bcd2e6}
+.subsec{margin-bottom:16px;scroll-margin-top:150px}
+.subsec.flash .panelbox{outline:3px solid var(--amber);outline-offset:3px}
+.panelbox{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.panelbox h3{margin:0 0 4px;font-size:18px}
+.panelbox h4{margin:22px 0 10px;font-size:15px;font-family:"Archivo"}
+.panelbox h4:first-of-type{margin-top:6px}
+.panelbox .sub{margin:0 0 18px;font-size:13.5px;color:var(--muted);line-height:1.55;max-width:820px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.bar-row{display:grid;grid-template-columns:170px 1fr 92px;align-items:center;gap:12px;margin-bottom:11px;font-size:13.5px}
+.bar-row .lab{color:var(--muted);font-weight:600;line-height:1.3}
+.bar-row .val{font-family:"Archivo";font-weight:800;text-align:right;white-space:nowrap}
+.track{height:24px;background:var(--surface2);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:7px 0 0 7px;background:var(--bar);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.fill.amber{background:var(--bar2)} .fill.orange{background:var(--bar3)} .fill.light{background:var(--bar4)} .fill.green{background:var(--bar5)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:12px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;vertical-align:-1px;margin-right:6px}
+.note{margin:16px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted);border-top:1px dashed var(--line);padding-top:13px}
+.note b{color:var(--ink)}
+.indlist{list-style:none;margin:0;padding:0}
+.indlist li{padding:10px 0 10px 26px;position:relative;border-bottom:1px solid var(--line);font-size:14px;line-height:1.55;color:var(--muted)}
+.indlist li:last-child{border-bottom:none;padding-bottom:2px}
+.indlist li::before{content:"";position:absolute;left:2px;top:17px;width:9px;height:9px;border-radius:3px;background:var(--amber)}
+.indlist b{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tag{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700}
+.tag.amber{background:#fdf0d3;border-color:#f0d48a;color:#8a5a00}
+@media (prefers-color-scheme:dark){.tag.amber{background:#3d2f08;color:#f5c04a;border-color:#6b5510}}
+.steps{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.step{background:var(--navy);color:#fff;font-family:"Archivo";font-weight:900;border-radius:12px;padding:12px 18px;font-size:18px;text-align:center}
+.step small{display:block;font-size:11px;font-weight:700;color:#bcd2e6}
+.step.last{background:var(--amber);color:var(--navy3)}
+.step.last small{color:#6b4a00}
+.steps .arrow{color:var(--orange);font-weight:900;font-size:20px}
+.tblwrap{margin-top:6px}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+table.tbl th{background:var(--navy);color:#fff;text-align:right;padding:10px 12px;font-family:"Archivo";font-size:12.5px;white-space:nowrap}
+table.tbl th:first-child{text-align:left;border-radius:10px 0 0 0}
+table.tbl th:last-child{border-radius:0 10px 0 0}
+table.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tbl td:first-child{text-align:left;white-space:normal;font-weight:600}
+table.tbl tbody tr:nth-child(even){background:var(--surface2)}
+table.tbl tfoot td{background:var(--navy);color:#fff;font-weight:800;border-bottom:none}
+table.tbl tfoot td:first-child{border-radius:0 0 0 10px}
+table.tbl tfoot td:last-child{border-radius:0 0 10px 0}
+.fonte{margin:18px 2px 6px;font-size:12.5px;color:var(--muted)}
+.fonte b{color:var(--ink)}
+footer{margin-top:44px;background:var(--navy3);color:#bcd2e6}
+footer .wrap{padding-top:28px;padding-bottom:34px;display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+footer b{color:#fff;font-family:"Archivo"}
+footer p{margin:6px 0 0;font-size:13px;line-height:1.6;max-width:620px}
+.aviso{border:1px solid rgba(245,168,0,.5);color:#f7d488;border-radius:12px;padding:12px 16px;font-size:13px;line-height:1.55;max-width:440px;margin-left:auto}
+@media (max-width:900px){
+  .kpis,.kpis.c3{grid-template-columns:repeat(2,1fr)}
+  .cols{grid-template-columns:1fr}
+  .grid5{grid-template-columns:1fr 1fr}
+  .ucard,.ucard:nth-child(4),.ucard:nth-child(5){grid-column:span 1}
+  .ucard:last-child{grid-column:span 2}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .search{margin-left:0;width:100%}
+  .search input{flex:1;width:auto}
+  .subsec{scroll-margin-top:190px}
+}
+@media (max-width:640px){
+  table.tbl thead{display:none}
+  table.tbl,table.tbl tbody,table.tbl tfoot,table.tbl tr,table.tbl td{display:block;width:100%}
+  table.tbl tr{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px;background:var(--surface)}
+  table.tbl tbody tr:nth-child(even){background:var(--surface2)}
+  table.tbl td{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line);padding:7px 0;text-align:right;white-space:normal}
+  table.tbl td:last-child{border-bottom:none}
+  table.tbl td::before{content:attr(data-l);color:var(--muted);font-weight:600;text-align:left}
+  table.tbl td:first-child{font-family:"Archivo";font-size:14.5px}
+  table.tbl td:first-child::before{content:""}
+  table.tbl tfoot tr{background:var(--navy);border-color:var(--navy)}
+  table.tbl tfoot td{background:transparent;border-bottom-color:rgba(255,255,255,.25)}
+  table.tbl tfoot td::before{color:#bcd2e6}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .grid5{grid-template-columns:1fr}
+  .ucard:last-child{grid-column:span 1}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr)}
+  .tab{justify-content:center;padding:9px 6px;font-size:13px}
+  .search{grid-column:span 3}
+  .bar-row{grid-template-columns:104px 1fr 74px;gap:9px;font-size:12.5px}
+  .period{margin-left:0;text-align:left}
+  .aviso{margin-left:0}
+  .hero-main{padding-top:26px}
+  .panelbox{padding:18px 16px}
+  .subsec{scroll-margin-top:230px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="mark"><img src="data:image/png;base64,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" alt="Logo da Unitins"></div>
+        <div><b>PROPESP</b><span>Pró-Reitoria de Pesquisa e Pós-Graduação · Unitins</span></div>
+      </div>
+      <div class="spacer"></div>
+      <span class="chip">Relatório de indicadores</span>
+      <span class="chip amber">Protótipo</span>
+    </div>
+    <div class="hero-main">
+      <p class="eyebrow">Pesquisa · Pós-graduação · Inovação</p>
+      <h1>Indicadores da <em>PROPESP</em></h1>
+      <p class="lead">Todos os indicadores do Relatório de Indicadores das cinco unidades da Pró-Reitoria — iniciação científica, pesquisa institucional, pesquisa agropecuária, pós-graduação e a Revista AGRIES — com séries históricas, tabelas e gráficos.</p>
+    </div>
+    <div class="hero-stats" aria-label="Números de destaque">
+      <div><div class="num">194</div><p>pesquisas de iniciação científica em 2026/2027</p></div>
+      <div><div class="num">1.833</div><p>matrículas no lato sensu em 2026</p></div>
+      <div><div class="num">151</div><p>produtos científicos dos bolsistas produtividade</p></div>
+      <div><div class="num">77</div><p>artigos publicados pela AGRIES em 2026</p></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabsbar" aria-label="Unidades da PROPESP">
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-target="geral"><span class="dot" style="--c:#f5a800"></span>Visão geral</button>
+      <button class="tab" role="tab" aria-selected="false" data-target="dfic"><span class="dot" style="--c:#0b4f8a"></span>DFIC</button>
+      <button class="tab" role="tab" aria-selected="false" data-target="dpi"><span class="dot" style="--c:#1a7f64"></span>DPI</button>
+      <button class="tab" role="tab" aria-selected="false" data-target="dpa"><span class="dot" style="--c:#5a8a1a"></span>DPA</button>
+      <button class="tab" role="tab" aria-selected="false" data-target="dirpos"><span class="dot" style="--c:#f2760a"></span>DIRPOS</button>
+      <button class="tab" role="tab" aria-selected="false" data-target="agries"><span class="dot" style="--c:#7a3fa0"></span>AGRIES</button>
+      <form class="search" id="busca" role="search">
+        <input type="search" id="busca-input" placeholder="Buscar indicador…" aria-label="Buscar indicador">
+        <button type="submit">Buscar</button>
+      </form>
+    </div>
+    <p class="search-msg" id="busca-msg" role="status"></p>
+  </div>
+</nav>
+
+<main class="wrap">
+
+
+<section class="panel active" id="geral">
+  <div class="sec-head">
+    <div>
+      <div class="sigla">Cinco unidades<span>.</span></div>
+      <h2>Escolha uma diretoria para ver todos os indicadores</h2>
+      <p>Cada unidade tem sua página completa, organizada por tema, com cartões, gráficos, tabelas e séries históricas do Relatório de Indicadores.</p>
+    </div>
+  </div>
+  <div class="grid5">
+    <article class="ucard" style="--c:#0b4f8a">
+      <div class="sigla">DFIC</div>
+      <h3>Fomento à Iniciação Científica</h3>
+      <div class="per">Ciclos 2025/2026 e 2026/2027</div>
+      <ul>
+        <li>Pesquisas 2026/2027 <b>194</b></li>
+        <li>Bolsas <b>145</b></li>
+        <li>Total externo captado <b>R$ 2,16 mi</b></li>
+        <li>Orientadores <b>92</b></li>
+      </ul>
+      <button class="cardbtn" data-goto="dfic">Ver indicadores</button>
+    </article>
+    <article class="ucard" style="--c:#1a7f64">
+      <div class="sigla">DPI</div>
+      <h3>Pesquisa Institucional</h3>
+      <div class="per">2021–2026</div>
+      <ul>
+        <li>Grupos de pesquisa <b>50</b></li>
+        <li>Subprojetos institucionalizados <b>152</b></li>
+        <li>Produtos científicos <b>151</b></li>
+        <li>Eventos apoiados <b>52 + 15</b></li>
+      </ul>
+      <button class="cardbtn" data-goto="dpi">Ver indicadores</button>
+    </article>
+    <article class="ucard" style="--c:#5a8a1a">
+      <div class="sigla">DPA</div>
+      <h3>Pesquisa Agropecuária</h3>
+      <div class="per">2018–2026 · CCA e CPAV</div>
+      <ul>
+        <li>Área de experimentos <b>18 ha</b></li>
+        <li>Estudantes no CCA em 2026 <b>1.974</b></li>
+        <li>Público na Agrotins 2026 <b>11.741</b></li>
+        <li>PAC Embrapa <b>R$ 14,5 mi</b></li>
+      </ul>
+      <button class="cardbtn" data-goto="dpa">Ver indicadores</button>
+    </article>
+    <article class="ucard" style="--c:#f2760a">
+      <div class="sigla">DIRPOS</div>
+      <h3>Pós-Graduação</h3>
+      <div class="per">2018–2026 · lato e stricto sensu</div>
+      <ul>
+        <li>Cursos lato sensu em 2026 <b>17</b></li>
+        <li>Matrículas <b>1.833</b></li>
+        <li>Alunos ativos <b>1.649</b></li>
+        <li>Receita 2026 <b>R$ 1,28 mi</b></li>
+      </ul>
+      <button class="cardbtn" data-goto="dirpos">Ver indicadores</button>
+    </article>
+    <article class="ucard" style="--c:#7a3fa0">
+      <div class="sigla">AGRIES</div>
+      <h3>Revista Agri-Environmental Sciences</h3>
+      <div class="per">2018–2026 · Qualis B2 · ISSN 2525-4804</div>
+      <ul>
+        <li>Artigos publicados em 2026 <b>77</b></li>
+        <li>Submissões em 2026 <b>163</b></li>
+        <li>Citações (Google Acadêmico) <b>523</b></li>
+        <li>Índice h5 / mediana h5 <b>5 / 7</b></li>
+      </ul>
+      <button class="cardbtn" data-goto="agries">Ver indicadores</button>
+    </article>
+  </div>
+
+<p class="fonte"><b>Fonte:</b> Relatório de indicadores da PROPESP.</p>
+</section>
+
+<section class="panel" id="dfic">
+  <div class="sec-head">
+    <div>
+      <div class="sigla">DFIC<span>.</span></div>
+      <h2>Diretoria de Fomento à Iniciação Científica</h2>
+      <p>Programas, bolsas, recursos, pesquisas por campus e curso, orientadores, demanda dos editais, Jornada Científica, IC à distância e Semana de Ciência, Tecnologia, Inovação e Extensão.</p>
+    </div>
+    <div class="period">Período<b>Ciclos 2025/2026 e 2026/2027</b></div>
+  </div>
+
+<nav class="subnav" aria-label="Índice da seção"><a href="#dfic-programas">Programas e histórico</a><a href="#dfic-agencias">Agências de fomento</a><a href="#dfic-recursos">Recursos captados</a><a href="#dfic-pesquisas">Pesquisas por campus e curso</a><a href="#dfic-orientadores">Orientadores</a><a href="#dfic-demanda">Demanda dos editais</a><a href="#dfic-jic">Jornada Científica</a><a href="#dfic-distancia">IC à distância</a><a href="#dfic-semana">Semana de CTI e Extensão</a></nav>
+<div class="kpis"><div class="kpi hero-kpi"><div class="num">194</div><p>pesquisas em 2026/2027 — 145 bolsas e 49 voluntários</p><span class="delta">▲ 28,5% sobre as 151 do ciclo anterior</span></div><div class="kpi"><div class="num">R$ 1.117.200</div><p>investimento previsto em bolsas em 2026/2027</p><span class="delta">2025/2026: R$ 999.600</span></div><div class="kpi"><div class="num">R$ 2,16<small> milhões</small></div><p>total externo captado pela DFIC nos dois ciclos</p></div><div class="kpi"><div class="num">>80<small>%</small></div><p>das bolsas são de fomento externo à Unitins (CNPq e FAPT)</p></div></div>
+<section class="subsec" id="dfic-programas"><div class="panelbox"><h3>Cinco programas institucionais e histórico</h3><p class="sub">Programas de iniciação científica da Unitins e a evolução do número de bolsistas desde a implantação do PIBIC.</p>
+<div class="tags" aria-label="Programas institucionais">
+  <span class="tag amber">PIBIC</span><span class="tag amber">PIBIC-EM</span><span class="tag amber">PIVIC</span><span class="tag amber">PIBITI</span><span class="tag amber">PIBIC-Af</span>
+</div>
+<ul class="indlist" style="margin-top:14px">
+  <li><b>PIBIC</b> — Programa Institucional de Bolsas de Iniciação Científica</li>
+  <li><b>PIBIC-EM</b> — Programa Institucional de Iniciação Científica no Ensino Médio</li>
+  <li><b>PIVIC</b> — Programa Institucional Voluntário de Iniciação Científica</li>
+  <li><b>PIBITI</b> — Programa Institucional de Iniciação em Desenvolvimento Tecnológico e Inovação</li>
+  <li><b>PIBIC-Af</b> — Programa Institucional de Bolsas de Iniciação Científica nas Ações Afirmativas</li>
+</ul>
+<h4>Histórico do número de bolsistas</h4>
+<div class="bar-row"><span class="lab">1992 — implantação do PIBIC</span><div class="track"><div class="fill light" data-w="2.0"></div></div><span class="val">implantação</span></div>
+<div class="bar-row"><span class="lab">2005</span><div class="track"><div class="fill light" data-w="10.3"></div></div><span class="val">15</span></div>
+<div class="bar-row"><span class="lab">2018</span><div class="track"><div class="fill amber" data-w="33.1"></div></div><span class="val">48</span></div>
+<div class="bar-row"><span class="lab">2026</span><div class="track"><div class="fill orange" data-w="100.0"></div></div><span class="val">145</span></div><p class="note">A iniciação científica é desenvolvida em <b>ciclos anuais, de setembro a agosto</b>. O ciclo <b>2025/2026</b> foi encerrado em agosto de 2026; o ciclo <b>2026/2027</b>, iniciado em setembro de 2026, está em andamento.</p></div></section>
+<section class="subsec" id="dfic-agencias"><div class="panelbox"><h3>Agências de fomento</h3><p class="sub">Número de bolsas por agência em cada ciclo.</p><div class="tblwrap"><table class="tbl"><thead><tr><th>Agência</th><th>Esfera</th><th>2025/2026</th><th>2026/2027</th><th>Total</th></tr></thead><tbody><tr><td data-l="Agência">FAPT — Fundação de Amparo à Pesquisa do Tocantins</td><td data-l="Esfera">Estadual</td><td data-l="2025/2026">75</td><td data-l="2026/2027">75</td><td data-l="Total">150</td></tr><tr><td data-l="Agência">CNPq</td><td data-l="Esfera">Federal</td><td data-l="2025/2026">45</td><td data-l="2026/2027">45</td><td data-l="Total">90</td></tr><tr><td data-l="Agência">Unitins</td><td data-l="Esfera">Interno</td><td data-l="2025/2026">11</td><td data-l="2026/2027">25</td><td data-l="Total">36</td></tr></tbody><tfoot><tr><td data-l="Agência">Total de bolsas</td><td data-l="Esfera"></td><td data-l="2025/2026">131</td><td data-l="2026/2027">145</td><td data-l="Total">276</td></tr></tfoot></table></div><p class="note">A <b>FAPT</b> é a principal agência de fomento. <b>Mais de 80% das bolsas são de fomento externo</b> à Unitins.</p></div></section>
+<section class="subsec" id="dfic-recursos"><div class="panelbox"><h3>Recursos captados nos ciclos</h3><p class="sub">Captação externa e investimento previsto em bolsas nos ciclos 2025/2026 e 2026/2027.</p><div class="kpis c3"><div class="kpi hero-kpi"><div class="num">R$ 2,16<small> milhões</small></div><p>total externo captado pela DFIC</p></div><div class="kpi"><div class="num">R$ 1,92<small> milhão</small></div><p>em bolsas — CNPq e FAPT</p></div><div class="kpi"><div class="num">R$ 240<small> mil</small></div><p>em eventos — FAPT</p></div></div><h4>Investimento previsto em bolsas por ciclo e agência</h4><div class="bar-row"><span class="lab">FAPT · 2025/2026</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">R$ 630.000</span></div>
+<div class="bar-row"><span class="lab">FAPT · 2026/2027</span><div class="track"><div class="fill amber" data-w="100.0"></div></div><span class="val">R$ 630.000</span></div>
+<div class="bar-row"><span class="lab">CNPq · 2025/2026</span><div class="track"><div class="fill " data-w="52.4"></div></div><span class="val">R$ 330.000</span></div>
+<div class="bar-row"><span class="lab">CNPq · 2026/2027</span><div class="track"><div class="fill amber" data-w="52.4"></div></div><span class="val">R$ 330.000</span></div>
+<div class="bar-row"><span class="lab">Unitins · 2025/2026</span><div class="track"><div class="fill " data-w="6.3"></div></div><span class="val">R$ 39.600</span></div>
+<div class="bar-row"><span class="lab">Unitins · 2026/2027</span><div class="track"><div class="fill amber" data-w="25.0"></div></div><span class="val">R$ 157.200</span></div><p class="note">Totais por ciclo, incluindo recursos da Unitins: <b>2025/2026 — R$ 999.600</b> · <b>2026/2027 — R$ 1.117.200</b>.</p></div></section>
+<section class="subsec" id="dfic-pesquisas"><div class="panelbox"><h3>Número de pesquisas de iniciação científica</h3><p class="sub">Distribuição das pesquisas por campus e por curso nos dois ciclos.</p><h4>Pesquisas por campus</h4><div class="bar-row"><span class="lab">Augustinópolis · 2025/2026</span><div class="track"><div class="fill light" data-w="98.8"></div></div><span class="val">83 (55%)</span></div>
+<div class="bar-row"><span class="lab">Augustinópolis · 2026/2027</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">84 (43,3%)</span></div>
+<div class="bar-row"><span class="lab">Palmas · 2025/2026</span><div class="track"><div class="fill light" data-w="38.1"></div></div><span class="val">32 (21,2%)</span></div>
+<div class="bar-row"><span class="lab">Palmas · 2026/2027</span><div class="track"><div class="fill " data-w="70.2"></div></div><span class="val">59 (30,4%)</span></div>
+<div class="bar-row"><span class="lab">Dianópolis · 2025/2026</span><div class="track"><div class="fill light" data-w="16.7"></div></div><span class="val">14 (9,3%)</span></div>
+<div class="bar-row"><span class="lab">Dianópolis · 2026/2027</span><div class="track"><div class="fill " data-w="22.6"></div></div><span class="val">19 (9,8%)</span></div>
+<div class="bar-row"><span class="lab">Paraíso · 2025/2026</span><div class="track"><div class="fill light" data-w="15.5"></div></div><span class="val">13 (8,6%)</span></div>
+<div class="bar-row"><span class="lab">Paraíso · 2026/2027</span><div class="track"><div class="fill " data-w="27.4"></div></div><span class="val">23 (11,9%)</span></div>
+<div class="bar-row"><span class="lab">Araguatins · 2025/2026</span><div class="track"><div class="fill light" data-w="10.7"></div></div><span class="val">9 (6,0%)</span></div>
+<div class="bar-row"><span class="lab">Araguatins · 2026/2027</span><div class="track"><div class="fill " data-w="10.7"></div></div><span class="val">9 (4,6%)</span></div><p class="note">Ciclo 2025/2026: <b>151 pesquisas</b> (131 bolsas + 20 voluntários), com <b>98,7% concluídas</b>. Ciclo 2026/2027, em andamento: <b>194 pesquisas</b> (145 bolsas + 49 voluntários) — aumento de <b>28,5%</b>.</p><h4>Pesquisas por campus e curso</h4><div class="tblwrap"><table class="tbl"><thead><tr><th>Campus</th><th>Curso</th><th>2025/2026</th><th>2026/2027</th></tr></thead><tbody><tr><td data-l="Campus">Augustinópolis</td><td data-l="Curso">Medicina</td><td data-l="2025/2026">58</td><td data-l="2026/2027">67</td></tr><tr><td data-l="Campus">Augustinópolis</td><td data-l="Curso">Enfermagem</td><td data-l="2025/2026">8</td><td data-l="2026/2027">6</td></tr><tr><td data-l="Campus">Augustinópolis</td><td data-l="Curso">Direito</td><td data-l="2025/2026">4</td><td data-l="2026/2027">5</td></tr><tr><td data-l="Campus">Augustinópolis</td><td data-l="Curso">Ensino Médio</td><td data-l="2025/2026">6</td><td data-l="2026/2027">5</td></tr><tr><td data-l="Campus">Augustinópolis</td><td data-l="Curso">Ciências Contábeis</td><td data-l="2025/2026">7</td><td data-l="2026/2027">1</td></tr><tr><td data-l="Campus">Palmas</td><td data-l="Curso">Engenharia Agronômica</td><td data-l="2025/2026">13</td><td data-l="2026/2027">19</td></tr><tr><td data-l="Campus">Palmas</td><td data-l="Curso">Direito</td><td data-l="2025/2026">8</td><td data-l="2026/2027">11</td></tr><tr><td data-l="Campus">Palmas</td><td data-l="Curso">Psicologia</td><td data-l="2025/2026">—</td><td data-l="2026/2027">6</td></tr><tr><td data-l="Campus">Palmas</td><td data-l="Curso">Ensino Médio</td><td data-l="2025/2026">3</td><td data-l="2026/2027">5</td></tr><tr><td data-l="Campus">Palmas</td><td data-l="Curso">Fisioterapia</td><td data-l="2025/2026">—</td><td data-l="2026/2027">4</td></tr><tr><td data-l="Campus">Palmas</td><td data-l="Curso">Pedagogia</td><td data-l="2025/2026">3</td><td data-l="2026/2027">4</td></tr><tr><td data-l="Campus">Palmas</td><td data-l="Curso">Fonoaudiologia</td><td data-l="2025/2026">—</td><td data-l="2026/2027">3</td></tr><tr><td data-l="Campus">Palmas</td><td data-l="Curso">Terapia Ocupacional</td><td data-l="2025/2026">—</td><td data-l="2026/2027">3</td></tr><tr><td data-l="Campus">Palmas</td><td data-l="Curso">Serviço Social</td><td data-l="2025/2026">3</td><td data-l="2026/2027">2</td></tr><tr><td data-l="Campus">Palmas</td><td data-l="Curso">Sistemas de Informação</td><td data-l="2025/2026">2</td><td data-l="2026/2027">2</td></tr><tr><td data-l="Campus">Paraíso</td><td data-l="Curso">Direito</td><td data-l="2025/2026">7</td><td data-l="2026/2027">12</td></tr><tr><td data-l="Campus">Paraíso</td><td data-l="Curso">Ciências Contábeis</td><td data-l="2025/2026">1</td><td data-l="2026/2027">4</td></tr><tr><td data-l="Campus">Paraíso</td><td data-l="Curso">Gestão do Agronegócio</td><td data-l="2025/2026">3</td><td data-l="2026/2027">4</td></tr><tr><td data-l="Campus">Paraíso</td><td data-l="Curso">Ensino Médio</td><td data-l="2025/2026">2</td><td data-l="2026/2027">3</td></tr><tr><td data-l="Campus">Dianópolis</td><td data-l="Curso">Direito</td><td data-l="2025/2026">7</td><td data-l="2026/2027">16</td></tr><tr><td data-l="Campus">Dianópolis</td><td data-l="Curso">Ensino Médio</td><td data-l="2025/2026">5</td><td data-l="2026/2027">—</td></tr><tr><td data-l="Campus">Dianópolis</td><td data-l="Curso">Administração</td><td data-l="2025/2026">2</td><td data-l="2026/2027">3</td></tr><tr><td data-l="Campus">Araguatins</td><td data-l="Curso">Ensino Médio</td><td data-l="2025/2026">5</td><td data-l="2026/2027">8</td></tr><tr><td data-l="Campus">Araguatins</td><td data-l="Curso">Pedagogia</td><td data-l="2025/2026">4</td><td data-l="2026/2027">1</td></tr></tbody><tfoot><tr><td data-l="Campus">Total</td><td data-l="Curso"></td><td data-l="2025/2026">151</td><td data-l="2026/2027">194</td></tr></tfoot></table></div></div></section>
+<section class="subsec" id="dfic-orientadores"><div class="panelbox"><h3>Número de orientadores e titulação</h3><p class="sub">Orientadores de iniciação científica por titulação em cada ciclo.</p><div class="tblwrap"><table class="tbl"><thead><tr><th>Ciclo</th><th>Mestres (Me.)</th><th>Doutores (Dr.)</th><th>Total de orientadores</th></tr></thead><tbody><tr><td data-l="Ciclo">2025/2026</td><td data-l="Mestres (Me.)">28</td><td data-l="Doutores (Dr.)">40</td><td data-l="Total de orientadores">48</td></tr><tr><td data-l="Ciclo">2026/2027</td><td data-l="Mestres (Me.)">42</td><td data-l="Doutores (Dr.)">50</td><td data-l="Total de orientadores">92</td></tr></tbody></table></div><p class="note">Em 2026/2027, os orientadores são <b>45,7% mestres</b> e <b>54,3% doutores</b>. Atenção: em 2025/2026, mestres (28) + doutores (40) não somam o total indicado (48) — valores conforme a apresentação, a validar pela diretoria.</p></div></section>
+<section class="subsec" id="dfic-demanda"><div class="panelbox"><h3>Demanda bruta, qualificada e atendida nos editais</h3><p class="sub">Projetos submetidos, aprovados e institucionalizados em cada ciclo.</p><div class="bar-row"><span class="lab">2025/2026 · bruta (submetida)</span><div class="track"><div class="fill " data-w="88.8"></div></div><span class="val">206</span></div>
+<div class="bar-row"><span class="lab">2025/2026 · qualificada (aprovada)</span><div class="track"><div class="fill amber" data-w="67.7"></div></div><span class="val">157</span></div>
+<div class="bar-row"><span class="lab">2025/2026 · atendida (institucionalizada)</span><div class="track"><div class="fill orange" data-w="65.1"></div></div><span class="val">151</span></div>
+<div class="bar-row"><span class="lab">2026/2027 · bruta (submetida)</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">232</span></div>
+<div class="bar-row"><span class="lab">2026/2027 · qualificada (aprovada)</span><div class="track"><div class="fill amber" data-w="94.8"></div></div><span class="val">220</span></div>
+<div class="bar-row"><span class="lab">2026/2027 · atendida (institucionalizada)</span><div class="track"><div class="fill orange" data-w="83.6"></div></div><span class="val">194</span></div><p class="note">A DFIC <b>atende mais de 90% da demanda solicitada</b>. Estudantes dos cursos presenciais (<b>6,3%</b>) submetem projetos para a iniciação científica.</p></div></section>
+<section class="subsec" id="dfic-jic"><div class="panelbox"><h3>Jornada Científica (JIC)</h3><p class="sub">Trabalhos apresentados e premiação do principal evento de divulgação da iniciação científica.</p><div class="cols"><div>
+<h4>Trabalhos na Jornada Científica 2026</h4><div class="bar-row"><span class="lab">Submetidos</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">199</span></div>
+<div class="bar-row"><span class="lab">Estudante IC</span><div class="track"><div class="fill amber" data-w="74.4"></div></div><span class="val">148</span></div>
+<div class="bar-row"><span class="lab">Comunidade interna</span><div class="track"><div class="fill orange" data-w="17.6"></div></div><span class="val">35</span></div>
+<div class="bar-row"><span class="lab">Comunidade externa</span><div class="track"><div class="fill green" data-w="2.0"></div></div><span class="val">3</span></div></div><div>
+<h4>Premiação da Jornada Científica</h4>
+<ul class="indlist">
+  <li><b>R$ 3 mil</b> em premiações no ciclo 2020/2021</li>
+  <li><b>R$ 23 mil</b> em premiações no ciclo 2025/2026</li>
+  <li>Categorias premiadas: <b>melhor trabalho geral</b>, <b>1º</b>, <b>2º</b> e <b>3º lugares</b></li>
+  <li>Estudantes do 1º ao 3º lugar já participaram de eventos científicos — entre eles o XIV Congresso Brasileiro de Psicologia do Desenvolvimento (2026), o Congresso SOCERGS 2026 e o Congresso Tocantinense das Escolas Médicas (CTEM 2026)</li>
+</ul>
+</div></div><p class="note">Os 199 trabalhos submetidos e as categorias (148 + 35 + 3) são os valores do gráfico da apresentação, cuja soma das categorias não fecha com o total — a validar pela diretoria.</p><p class="note">A Jornada Científica é o <b>principal evento de divulgação</b> da produção científica da iniciação científica: integra estudantes, docentes, avaliadores e comunidade externa, com crescimento do número de trabalhos ao longo dos ciclos.</p></div></section>
+<section class="subsec" id="dfic-distancia"><div class="panelbox"><h3>Iniciação científica à distância</h3><p class="sub">Pesquisas e premiação no TO Graduado e na UAB.</p><div class="cols"><div>
+<h4>TO Graduado — pesquisas por curso</h4><div class="bar-row"><span class="lab">Tecnologia em Gestão Pública</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">32</span></div>
+<div class="bar-row"><span class="lab">Tecnologia em Análise e Desenvolvimento de Sistemas</span><div class="track"><div class="fill amber" data-w="56.2"></div></div><span class="val">18</span></div>
+<div class="bar-row"><span class="lab">Tecnologia em Gestão do Agronegócio</span><div class="track"><div class="fill orange" data-w="37.5"></div></div><span class="val">12</span></div><h4>Premiação TO Graduado</h4><div class="bar-row"><span class="lab">1º lugar</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">R$ 3.000,00</span></div>
+<div class="bar-row"><span class="lab">2º lugar</span><div class="track"><div class="fill amber" data-w="66.7"></div></div><span class="val">R$ 2.000,00</span></div>
+<div class="bar-row"><span class="lab">3º lugar</span><div class="track"><div class="fill orange" data-w="33.3"></div></div><span class="val">R$ 1.000,00</span></div></div><div>
+<h4>UAB — pesquisas em 2026/2027</h4><div class="bar-row"><span class="lab">Administração Pública</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">2</span></div>
+<div class="bar-row"><span class="lab">Letras</span><div class="track"><div class="fill amber" data-w="100.0"></div></div><span class="val">2</span></div>
+<div class="bar-row"><span class="lab">Pedagogia</span><div class="track"><div class="fill orange" data-w="100.0"></div></div><span class="val">2</span></div></div></div><p class="note"><b>100% das bolsas</b> da IC à distância são fomentadas pela Unitins, com <b>investimento de R$ 47.600,00 por ciclo</b>.</p></div></section>
+<section class="subsec" id="dfic-semana"><div class="panelbox"><h3>4ª Semana de Ciência, Tecnologia, Inovação e Extensão</h3><p class="sub">Trabalhos, eventos integrados, programação e investimento da Semana.</p><div class="kpis"><div class="kpi hero-kpi"><div class="num">+600</div><p>trabalhos científicos apresentados</p></div><div class="kpi"><div class="num">16</div><p>eventos integrados</p></div><div class="kpi"><div class="num">+2 mil</div><p>participantes presenciais</p></div><div class="kpi"><div class="num">+4 mil</div><p>visualizações no YouTube</p></div></div><div class="cols"><div>
+<h4>Programação</h4>
+<ul class="indlist">
+  <li><b>90</b> atividades presenciais</li>
+  <li><b>4</b> atividades online</li>
+  <li><b>1.300</b> visitantes nas estações de visitação</li>
+</ul>
+<h4>Eventos que compõem a Semana</h4>
+<ul class="indlist">
+  <li>XXXIII JIC e III JIC — TO Graduado</li>
+  <li>X Colóquio e III Colóquio — TO Graduado</li>
+  <li>Mostra Científica — Paraíso</li>
+  <li>Mostra Científica — Augustinópolis</li>
+</ul>
+</div><div>
+<h4>Investimento</h4>
+<ul class="indlist">
+  <li><b>R$ 670.436,76</b> de investimento total</li>
+  <li>Recursos aplicados em: infraestrutura, auxílio financeiro, kits, premiações, parceiros, passagens e criação do site (bolsa)</li>
+</ul>
+</div></div></div></section>
+<p class="fonte"><b>Fonte:</b> Relatório de indicadores da PROPESP · DFIC, ciclos 2025/2026 e 2026/2027.</p>
+</section>
+
+<section class="panel" id="dpi">
+  <div class="sec-head">
+    <div>
+      <div class="sigla">DPI<span>.</span></div>
+      <h2>Diretoria de Pesquisa Institucional</h2>
+      <p>Editais e fomento institucional, participação em eventos, bolsa produtividade, projetos institucionalizados, grupos de pesquisa e produção científica.</p>
+    </div>
+    <div class="period">Período<b>2021–2026</b></div>
+  </div>
+
+<nav class="subnav" aria-label="Índice da seção"><a href="#dpi-editais">Editais publicados</a><a href="#dpi-eventos">Participação em eventos</a><a href="#dpi-produtividade">Bolsa produtividade</a><a href="#dpi-apoio">Apoio a grupos e desenvolvimento</a><a href="#dpi-projetos">Projetos institucionalizados</a><a href="#dpi-grupos">Grupos de pesquisa</a><a href="#dpi-producao">Produção científica</a></nav>
+<div class="kpis"><div class="kpi hero-kpi"><div class="num">151</div><p>produtos científicos na produção consolidada dos bolsistas produtividade</p></div><div class="kpi"><div class="num">50</div><p>grupos de pesquisa certificados, com 213 linhas de pesquisa</p></div><div class="kpi"><div class="num">152</div><p>subprojetos institucionalizados (75 macroprojetos)</p></div><div class="kpi"><div class="num">52 + 15</div><p>eventos nacionais e internacionais com participação apoiada</p></div></div>
+<section class="subsec" id="dpi-editais"><div class="panelbox"><h3>Editais publicados</h3><p class="sub">Editais de fomento institucional publicados entre 2021 e 2026, por tipo e por ano.</p><h4>Editais por tipo (2021–2026)</h4><div class="bar-row"><span class="lab">Outros editais</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">8</span></div>
+<div class="bar-row"><span class="lab">Eventos</span><div class="track"><div class="fill amber" data-w="87.5"></div></div><span class="val">7</span></div>
+<div class="bar-row"><span class="lab">Bolsa produtividade</span><div class="track"><div class="fill orange" data-w="75.0"></div></div><span class="val">6</span></div>
+<div class="bar-row"><span class="lab">Apoio à tradução de artigos</span><div class="track"><div class="fill green" data-w="62.5"></div></div><span class="val">5</span></div>
+<div class="bar-row"><span class="lab">Apoio a projetos de pesquisa</span><div class="track"><div class="fill light" data-w="37.5"></div></div><span class="val">3</span></div>
+<div class="bar-row"><span class="lab">Apoio a projetos de desenvolvimento institucional</span><div class="track"><div class="fill light" data-w="12.5"></div></div><span class="val">1</span></div>
+<div class="bar-row"><span class="lab">Apoio a grupo de pesquisa</span><div class="track"><div class="fill light" data-w="12.5"></div></div><span class="val">1</span></div><h4>Editais por ano e tipo</h4><div class="tblwrap"><table class="tbl"><thead><tr><th>Ano</th><th>Apoio financeiro a eventos</th><th>Bolsa produtividade</th><th>Editais de bolsa de apoio</th><th>Outros editais</th></tr></thead><tbody><tr><td data-l="Ano">2021</td><td data-l="Apoio financeiro a eventos">1</td><td data-l="Bolsa produtividade">—</td><td data-l="Editais de bolsa de apoio">—</td><td data-l="Outros editais">2</td></tr><tr><td data-l="Ano">2022</td><td data-l="Apoio financeiro a eventos">1</td><td data-l="Bolsa produtividade">—</td><td data-l="Editais de bolsa de apoio">—</td><td data-l="Outros editais">—</td></tr><tr><td data-l="Ano">2023</td><td data-l="Apoio financeiro a eventos">—</td><td data-l="Bolsa produtividade">2</td><td data-l="Editais de bolsa de apoio">1</td><td data-l="Outros editais">—</td></tr><tr><td data-l="Ano">2024</td><td data-l="Apoio financeiro a eventos">2</td><td data-l="Bolsa produtividade">—</td><td data-l="Editais de bolsa de apoio">1</td><td data-l="Outros editais">2</td></tr><tr><td data-l="Ano">2025</td><td data-l="Apoio financeiro a eventos">1</td><td data-l="Bolsa produtividade">2</td><td data-l="Editais de bolsa de apoio">1</td><td data-l="Outros editais">2</td></tr><tr><td data-l="Ano">2026</td><td data-l="Apoio financeiro a eventos">2</td><td data-l="Bolsa produtividade">2</td><td data-l="Editais de bolsa de apoio">2</td><td data-l="Outros editais">2</td></tr></tbody></table></div></div></section>
+<section class="subsec" id="dpi-eventos"><div class="panelbox"><h3>Fomento institucional — participação em eventos</h3><p class="sub">Editais, bolsas, valores ofertados e utilizados, áreas do conhecimento e destinos dos eventos.</p><h4>Editais, bolsas e fomento para participação em eventos</h4><div class="tblwrap"><table class="tbl"><thead><tr><th>Período</th><th>Editais</th><th>Bolsas ofertadas</th><th>Bolsas implementadas</th><th>Fomento ofertado</th><th>Fomento utilizado</th></tr></thead><tbody><tr><td data-l="Período">2022/2023</td><td data-l="Editais">1</td><td data-l="Bolsas ofertadas">15</td><td data-l="Bolsas implementadas">13</td><td data-l="Fomento ofertado">R$ 105.000</td><td data-l="Fomento utilizado">R$ 91.000</td></tr><tr><td data-l="Período">2024</td><td data-l="Editais">2</td><td data-l="Bolsas ofertadas">15</td><td data-l="Bolsas implementadas">7</td><td data-l="Fomento ofertado">R$ 105.000</td><td data-l="Fomento utilizado">R$ 49.000</td></tr><tr><td data-l="Período">2025</td><td data-l="Editais">1</td><td data-l="Bolsas ofertadas">45</td><td data-l="Bolsas implementadas">20</td><td data-l="Fomento ofertado">R$ 225.000</td><td data-l="Fomento utilizado">R$ 105.000</td></tr><tr><td data-l="Período">2026</td><td data-l="Editais">2</td><td data-l="Bolsas ofertadas">45</td><td data-l="Bolsas implementadas">27</td><td data-l="Fomento ofertado">R$ 225.000</td><td data-l="Fomento utilizado">R$ 149.000</td></tr></tbody></table></div><h4>Participação por área do conhecimento</h4><div class="bar-row"><span class="lab">Ciências Biológicas</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">30%</span></div>
+<div class="bar-row"><span class="lab">Ciências Agrárias</span><div class="track"><div class="fill amber" data-w="96.7"></div></div><span class="val">29%</span></div>
+<div class="bar-row"><span class="lab">Ciências Humanas</span><div class="track"><div class="fill orange" data-w="76.7"></div></div><span class="val">23%</span></div>
+<div class="bar-row"><span class="lab">Linguística, Letras e Artes</span><div class="track"><div class="fill green" data-w="43.3"></div></div><span class="val">13%</span></div>
+<div class="bar-row"><span class="lab">Ciências da Saúde</span><div class="track"><div class="fill light" data-w="33.3"></div></div><span class="val">10%</span></div><h4>Eventos nacionais — 52 no período</h4><div class="tblwrap"><table class="tbl"><thead><tr><th>Destino</th><th>2022/2023</th><th>2024</th><th>2025</th><th>2026</th></tr></thead><tbody><tr><td data-l="Destino">Total de eventos nacionais</td><td data-l="2022/2023">12</td><td data-l="2024">5</td><td data-l="2025">14</td><td data-l="2026">20</td></tr><tr><td data-l="Destino">Norte</td><td data-l="2022/2023">2</td><td data-l="2024">2</td><td data-l="2025">—</td><td data-l="2026">—</td></tr><tr><td data-l="Destino">Nordeste</td><td data-l="2022/2023">3</td><td data-l="2024">3</td><td data-l="2025">5</td><td data-l="2026">10</td></tr><tr><td data-l="Destino">Centro-Oeste</td><td data-l="2022/2023">—</td><td data-l="2024">—</td><td data-l="2025">3</td><td data-l="2026">1</td></tr><tr><td data-l="Destino">Sudeste</td><td data-l="2022/2023">4</td><td data-l="2024">—</td><td data-l="2025">1</td><td data-l="2026">5</td></tr><tr><td data-l="Destino">Sul</td><td data-l="2022/2023">3</td><td data-l="2024">—</td><td data-l="2025">5</td><td data-l="2026">4</td></tr></tbody></table></div><h4>Eventos internacionais — 15 no período</h4><div class="tblwrap"><table class="tbl"><thead><tr><th>Destino</th><th>2022/2023</th><th>2024</th><th>2025</th><th>2026</th></tr></thead><tbody><tr><td data-l="Destino">Total de eventos internacionais</td><td data-l="2022/2023">1</td><td data-l="2024">2</td><td data-l="2025">5</td><td data-l="2026">7</td></tr><tr><td data-l="Destino">Argentina</td><td data-l="2022/2023">1</td><td data-l="2024">—</td><td data-l="2025">—</td><td data-l="2026">5</td></tr><tr><td data-l="Destino">Bolívia</td><td data-l="2022/2023">—</td><td data-l="2024">—</td><td data-l="2025">2</td><td data-l="2026">—</td></tr><tr><td data-l="Destino">Chile</td><td data-l="2022/2023">—</td><td data-l="2024">—</td><td data-l="2025">—</td><td data-l="2026">2</td></tr><tr><td data-l="Destino">Estados Unidos</td><td data-l="2022/2023">—</td><td data-l="2024">1</td><td data-l="2025">—</td><td data-l="2026">—</td></tr><tr><td data-l="Destino">Inglaterra</td><td data-l="2022/2023">—</td><td data-l="2024">—</td><td data-l="2025">1</td><td data-l="2026">—</td></tr><tr><td data-l="Destino">Portugal</td><td data-l="2022/2023">—</td><td data-l="2024">—</td><td data-l="2025">2</td><td data-l="2026">—</td></tr><tr><td data-l="Destino">Uruguai</td><td data-l="2022/2023">—</td><td data-l="2024">1</td><td data-l="2025">—</td><td data-l="2026">—</td></tr></tbody></table></div><p class="note">Divergências da própria apresentação, a validar: o destaque informa <b>52 eventos nacionais</b>, mas os valores anuais somam 51; e os percentuais por área do conhecimento somam 105%.</p></div></section>
+<section class="subsec" id="dpi-produtividade"><div class="panelbox"><h3>Bolsa Produtividade em Pesquisa</h3><p class="sub">Editais, bolsas ofertadas e implementadas e fomento por ano.</p><div class="tblwrap"><table class="tbl"><thead><tr><th>Ano</th><th>Editais</th><th>Bolsas ofertadas</th><th>Bolsas implementadas</th><th>Fomento ofertado</th><th>Fomento implementado</th></tr></thead><tbody><tr><td data-l="Ano">2023</td><td data-l="Editais">2</td><td data-l="Bolsas ofertadas">29</td><td data-l="Bolsas implementadas">17</td><td data-l="Fomento ofertado">R$ 417.000</td><td data-l="Fomento implementado">R$ 244.800</td></tr><tr><td data-l="Ano">2025</td><td data-l="Editais">2</td><td data-l="Bolsas ofertadas">26</td><td data-l="Bolsas implementadas">27</td><td data-l="Fomento ofertado">R$ 374.000</td><td data-l="Fomento implementado">R$ 360.000</td></tr><tr><td data-l="Ano">2026</td><td data-l="Editais">2</td><td data-l="Bolsas ofertadas">25</td><td data-l="Bolsas implementadas">25</td><td data-l="Fomento ofertado">R$ 372.000</td><td data-l="Fomento implementado">R$ 372.000</td></tr></tbody></table></div><p class="note">Valores conforme a apresentação do Relatório de Indicadores.</p></div></section>
+<section class="subsec" id="dpi-apoio"><div class="panelbox"><h3>Apoio a grupos de pesquisa e desenvolvimento institucional</h3><p class="sub">Editais em andamento e valores destinados a grupos de pesquisa e a servidores técnico-administrativos.</p><ul class="indlist">
+  <li><b>Apoio a grupos de pesquisa</b> — edital em andamento de <b>R$ 50.000,00</b>, com bolsas de <b>R$ 10.000,00</b> para <b>5</b> bolsas</li>
+  <li><b>Apoio a projetos de desenvolvimento institucional</b> para servidores técnico-administrativos — edital em andamento de <b>R$ 151.200,00</b>, com bolsas de <b>R$ 700,00</b> para <b>18</b> bolsas</li>
+</ul></div></section>
+<section class="subsec" id="dpi-projetos"><div class="panelbox"><h3>Projetos institucionalizados</h3><p class="sub">Macroprojetos e subprojetos institucionais por área do conhecimento.</p><div class="bar-row"><span class="lab">Macroprojetos</span><div class="track"><div class="fill " data-w="49.3"></div></div><span class="val">75</span></div>
+<div class="bar-row"><span class="lab">Subprojetos</span><div class="track"><div class="fill amber" data-w="100.0"></div></div><span class="val">152</span></div><h4>Subprojetos por área do conhecimento</h4><div class="bar-row"><span class="lab">Ciência da Saúde</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">53</span></div>
+<div class="bar-row"><span class="lab">Ciências Sociais Aplicadas</span><div class="track"><div class="fill amber" data-w="100.0"></div></div><span class="val">53</span></div>
+<div class="bar-row"><span class="lab">Ciências Agrárias</span><div class="track"><div class="fill orange" data-w="41.5"></div></div><span class="val">22</span></div>
+<div class="bar-row"><span class="lab">Ciências Humanas</span><div class="track"><div class="fill green" data-w="28.3"></div></div><span class="val">15</span></div>
+<div class="bar-row"><span class="lab">Linguística, Letras e Artes</span><div class="track"><div class="fill light" data-w="7.5"></div></div><span class="val">4</span></div>
+<div class="bar-row"><span class="lab">Ciências Biológicas</span><div class="track"><div class="fill light" data-w="5.7"></div></div><span class="val">3</span></div></div></section>
+<section class="subsec" id="dpi-grupos"><div class="panelbox"><h3>Grupos de pesquisa</h3><p class="sub">Grupos certificados, linhas de pesquisa e docentes e discentes vinculados, por área do conhecimento.</p><h4>Grupos de pesquisa certificados — 50 no total</h4><div class="bar-row"><span class="lab">Ciências Sociais Aplicadas</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">22</span></div>
+<div class="bar-row"><span class="lab">Ciências Humanas</span><div class="track"><div class="fill amber" data-w="40.9"></div></div><span class="val">9</span></div>
+<div class="bar-row"><span class="lab">Ciências Agrárias</span><div class="track"><div class="fill orange" data-w="31.8"></div></div><span class="val">7</span></div>
+<div class="bar-row"><span class="lab">Ciências da Saúde</span><div class="track"><div class="fill green" data-w="22.7"></div></div><span class="val">5</span></div>
+<div class="bar-row"><span class="lab">Linguística, Letras e Artes</span><div class="track"><div class="fill light" data-w="18.2"></div></div><span class="val">4</span></div>
+<div class="bar-row"><span class="lab">Ciências Exatas e da Terra</span><div class="track"><div class="fill light" data-w="9.1"></div></div><span class="val">2</span></div>
+<div class="bar-row"><span class="lab">Ciências Biológicas</span><div class="track"><div class="fill light" data-w="4.5"></div></div><span class="val">1</span></div><h4>Linhas de pesquisa — 213 no total</h4><div class="bar-row"><span class="lab">Ciências Sociais Aplicadas</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">84</span></div>
+<div class="bar-row"><span class="lab">Ciências Humanas</span><div class="track"><div class="fill amber" data-w="45.2"></div></div><span class="val">38</span></div>
+<div class="bar-row"><span class="lab">Ciências Agrárias</span><div class="track"><div class="fill orange" data-w="42.9"></div></div><span class="val">36</span></div>
+<div class="bar-row"><span class="lab">Ciências da Saúde</span><div class="track"><div class="fill green" data-w="23.8"></div></div><span class="val">20</span></div>
+<div class="bar-row"><span class="lab">Ciências Exatas e da Terra</span><div class="track"><div class="fill light" data-w="19.0"></div></div><span class="val">16</span></div>
+<div class="bar-row"><span class="lab">Linguística, Letras e Artes</span><div class="track"><div class="fill light" data-w="14.3"></div></div><span class="val">12</span></div>
+<div class="bar-row"><span class="lab">Ciências Biológicas</span><div class="track"><div class="fill light" data-w="8.3"></div></div><span class="val">7</span></div><h4>Pessoas vinculadas aos grupos</h4><div class="bar-row"><span class="lab">Discentes</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">498</span></div>
+<div class="bar-row"><span class="lab">Docentes pesquisadores (internos e externos)</span><div class="track"><div class="fill amber" data-w="86.1"></div></div><span class="val">429</span></div></div></section>
+<section class="subsec" id="dpi-producao"><div class="panelbox"><h3>Produção científica dos bolsistas produtividade</h3><p class="sub">Produtos, artigos por pesquisador e classificação Qualis dos periódicos.</p><div class="kpis"><div class="kpi hero-kpi"><div class="num">151</div><p>produtos científicos na produção consolidada</p></div><div class="kpi"><div class="num">17</div><p>pesquisadores na consolidação</p></div><div class="kpi"><div class="num">26</div><p>artigos publicados no período</p></div><div class="kpi"><div class="num">2</div><p>artigos por pesquisador, em média</p></div></div><h4>Artigos por classificação Qualis</h4><div class="bar-row"><span class="lab">A3</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">12 artigos</span></div>
+<div class="bar-row"><span class="lab">A4</span><div class="track"><div class="fill amber" data-w="58.3"></div></div><span class="val">7 artigos</span></div>
+<div class="bar-row"><span class="lab">B2</span><div class="track"><div class="fill orange" data-w="33.3"></div></div><span class="val">4 artigos</span></div>
+<div class="bar-row"><span class="lab">A2</span><div class="track"><div class="fill green" data-w="16.7"></div></div><span class="val">2 artigos</span></div><p class="note">Produção consolidada dos bolsistas produtividade em <b>2025/2026</b>, seis meses após o fim da bolsa. O gráfico por pesquisador registra ainda artigos nos estratos <b>A1</b> e <b>B1</b>.</p></div></section>
+<p class="fonte"><b>Fonte:</b> Relatório de indicadores da PROPESP · DPI, 2021–2026.</p>
+</section>
+
+<section class="panel" id="dpa">
+  <div class="sec-head">
+    <div>
+      <div class="sigla">DPA<span>.</span></div>
+      <h2>Diretoria de Pesquisa Agropecuária</h2>
+      <p>Ensino, pesquisa e extensão no Complexo de Ciências Agrárias (CCA) e no Centro de Pesquisa Agroambiental de Várzea (CPAV), parcerias, execução orçamentária e editais Agrotins.</p>
+    </div>
+    <div class="period">Período<b>2018–2026</b></div>
+  </div>
+
+<nav class="subnav" aria-label="Índice da seção"><a href="#dpa-ensino">Ensino CCA/CPAV</a><a href="#dpa-pesquisa">Pesquisa</a><a href="#dpa-extensao">Extensão e Agrotins</a><a href="#dpa-parcerias">Parcerias</a><a href="#dpa-orcamento">Execução orçamentária</a><a href="#dpa-editais">Editais Agrotins</a></nav>
+<div class="kpis"><div class="kpi hero-kpi"><div class="num">18<small> ha</small></div><p>de área para experimentos nos dois centros — CCA 10 ha e CPAV 8 ha</p></div><div class="kpi"><div class="num">1.974</div><p>estudantes atendidos no CCA em 2026 (40 no CPAV)</p></div><div class="kpi"><div class="num">11.741</div><p>visitantes/participantes nas atividades da Agrotins em 2026</p></div><div class="kpi"><div class="num">R$ 14,5<small> milhões</small></div><p>do PAC Embrapa, com utilização em etapas a partir de 2026</p></div></div>
+<section class="subsec" id="dpa-ensino"><div class="panelbox"><h3>Ensino — utilização do CCA e do CPAV</h3><p class="sub">Estudantes atendidos e aulas para atividades práticas, por ano, período e local (2018 a 2026-I).</p><h4>Estudantes atendidos no CCA por ano (valores rotulados na apresentação)</h4><div class="bar-row"><span class="lab">2021</span><div class="track"><div class="fill light" data-w="18.4"></div></div><span class="val">538</span></div>
+<div class="bar-row"><span class="lab">2023</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">2.922</span></div>
+<div class="bar-row"><span class="lab">2024</span><div class="track"><div class="fill amber" data-w="69.1"></div></div><span class="val">2.019</span></div>
+<div class="bar-row"><span class="lab">2025</span><div class="track"><div class="fill orange" data-w="42.6"></div></div><span class="val">1.246</span></div>
+<div class="bar-row"><span class="lab">2026</span><div class="track"><div class="fill green" data-w="67.6"></div></div><span class="val">1.974</span></div><p class="note">Em 2026, foram atendidos <b>1.974 estudantes no CCA</b> e <b>40 no CPAV</b>. O período de 2020 foi marcado pela <b>COVID-19</b>, sem atividades práticas registradas.</p><h4>Aulas no CCA por período (M — manhã, T — tarde, I — integral)</h4><div class="tblwrap"><table class="tbl"><thead><tr><th>Ano</th><th>Manhã (M)</th><th>Tarde (T)</th><th>Integral (I)</th></tr></thead><tbody><tr><td data-l="Ano">2018</td><td data-l="Manhã (M)">130</td><td data-l="Tarde (T)">—</td><td data-l="Integral (I)">—</td></tr><tr><td data-l="Ano">2019</td><td data-l="Manhã (M)">31</td><td data-l="Tarde (T)">29</td><td data-l="Integral (I)">—</td></tr><tr><td data-l="Ano">2020</td><td data-l="Manhã (M)">—</td><td data-l="Tarde (T)">—</td><td data-l="Integral (I)">1</td></tr><tr><td data-l="Ano">2021</td><td data-l="Manhã (M)">26</td><td data-l="Tarde (T)">—</td><td data-l="Integral (I)">—</td></tr><tr><td data-l="Ano">2022</td><td data-l="Manhã (M)">131</td><td data-l="Tarde (T)">—</td><td data-l="Integral (I)">—</td></tr><tr><td data-l="Ano">2023</td><td data-l="Manhã (M)">130</td><td data-l="Tarde (T)">—</td><td data-l="Integral (I)">—</td></tr><tr><td data-l="Ano">2024</td><td data-l="Manhã (M)">79</td><td data-l="Tarde (T)">—</td><td data-l="Integral (I)">—</td></tr><tr><td data-l="Ano">2025</td><td data-l="Manhã (M)">42</td><td data-l="Tarde (T)">—</td><td data-l="Integral (I)">—</td></tr><tr><td data-l="Ano">2026</td><td data-l="Manhã (M)">67</td><td data-l="Tarde (T)">—</td><td data-l="Integral (I)">1</td></tr></tbody></table></div><p class="note">As <b>aulas se concentram pela manhã</b> e as <b>pesquisas, pela tarde</b>.</p><h4>Aulas e alunos por local em 2026-I</h4><div class="bar-row"><span class="lab">Campo experimental (área de 2 ha) — estudantes</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">934</span></div>
+<div class="bar-row"><span class="lab">Laboratórios — estudantes</span><div class="track"><div class="fill amber" data-w="73.9"></div></div><span class="val">690</span></div><h4>Estudantes atendidos por laboratório/setor em 2026</h4><div class="bar-row"><span class="lab">Química</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">276</span></div>
+<div class="bar-row"><span class="lab">Diagnose Vegetal</span><div class="track"><div class="fill amber" data-w="72.5"></div></div><span class="val">200</span></div>
+<div class="bar-row"><span class="lab">Lactec</span><div class="track"><div class="fill orange" data-w="43.5"></div></div><span class="val">120</span></div>
+<div class="bar-row"><span class="lab">Agroambiental</span><div class="track"><div class="fill green" data-w="12.7"></div></div><span class="val">35</span></div>
+<div class="bar-row"><span class="lab">Herbário</span><div class="track"><div class="fill light" data-w="11.2"></div></div><span class="val">31</span></div></div></section>
+<section class="subsec" id="dpa-pesquisa"><div class="panelbox"><h3>Pesquisa nos centros agropecuários</h3><p class="sub">Áreas de experimento, pesquisas ativas, projetos, alunos vinculados e culturas (2026-I).</p><div class="kpis c3"><div class="kpi hero-kpi"><div class="num">10<small> ha</small></div><p>área total do CCA para experimento</p></div><div class="kpi"><div class="num">8<small> ha</small></div><p>área total do CPAV para experimento</p></div><div class="kpi"><div class="num">50<small>% / 50%</small></div><p>área ocupada e área disponível, conforme o gráfico da apresentação</p></div></div><h4>Pesquisas ativas</h4><div class="bar-row"><span class="lab">Ensaios ativos</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">5</span></div>
+<div class="bar-row"><span class="lab">Melhoramento vegetal</span><div class="track"><div class="fill amber" data-w="40.0"></div></div><span class="val">2</span></div>
+<div class="bar-row"><span class="lab">Variedades/genótipos</span><div class="track"><div class="fill orange" data-w="20.0"></div></div><span class="val">1</span></div><p class="note">O quantitativo de <b>projetos de pesquisa ativos</b> e de <b>alunos vinculados</b> (graduação e pós-graduação) cresceu ao longo de 2020–2026, com o maior volume de projetos ativos em <b>2026</b>, conforme o gráfico da apresentação.</p><h4>Espécies cultivadas</h4><div class="tags">
+  <span class="tag">Algodão</span><span class="tag">Maracujá</span><span class="tag">Gergelim</span>
+  <span class="tag">Milho</span><span class="tag">Gramíneas</span><span class="tag">Soja</span>
+  <span class="tag">Mamona</span><span class="tag">Sorgo</span>
+</div></div></section>
+<section class="subsec" id="dpa-extensao"><div class="panelbox"><h3>Extensão — Agrotins e CCA</h3><p class="sub">Eventos, visitações e dias de campo nos polos CCA e CPAV, com visitantes, apresentações e envolvidos.</p><h4>Atividades de extensão na Agrotins em 2026-I</h4><div class="tblwrap"><table class="tbl"><thead><tr><th>Atividade</th><th>Quantidade</th><th>Visitantes/participantes</th></tr></thead><tbody><tr><td data-l="Atividade">Exposição — projetos apresentados</td><td data-l="Quantidade">30</td><td data-l="Visitantes/participantes">5.500</td></tr><tr><td data-l="Atividade">Palestras, tour agrotecnológico e oficinas</td><td data-l="Quantidade">13</td><td data-l="Visitantes/participantes">979</td></tr><tr><td data-l="Atividade">Alunos presentes</td><td data-l="Quantidade">—</td><td data-l="Visitantes/participantes">520</td></tr><tr><td data-l="Atividade">Técnicos administrativos/docentes</td><td data-l="Quantidade">—</td><td data-l="Visitantes/participantes">204</td></tr><tr><td data-l="Atividade">Caravanas</td><td data-l="Quantidade">9</td><td data-l="Visitantes/participantes">194</td></tr><tr><td data-l="Atividade">Visitação ao Museu José Hidasi</td><td data-l="Quantidade">—</td><td data-l="Visitantes/participantes">1.165</td></tr><tr><td data-l="Atividade">Mudas</td><td data-l="Quantidade">3.500</td><td data-l="Visitantes/participantes">3.500</td></tr></tbody><tfoot><tr><td data-l="Atividade">Total</td><td data-l="Quantidade"></td><td data-l="Visitantes/participantes">11.741</td></tr></tfoot></table></div><h4>Atividades de extensão no CCA em 2026</h4><div class="bar-row"><span class="lab">Visitações</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">221 participantes</span></div>
+<div class="bar-row"><span class="lab">Dia de campo em avicultura</span><div class="track"><div class="fill amber" data-w="76.9"></div></div><span class="val">170 participantes</span></div>
+<div class="bar-row"><span class="lab">Recepção dos calouros dos cursos de Agrárias</span><div class="track"><div class="fill orange" data-w="36.2"></div></div><span class="val">80 participantes</span></div><h4>Agrotins 2018–2026 — apresentações e envolvidos</h4><div class="tblwrap"><table class="tbl"><thead><tr><th>Ano</th><th>Apresentações</th><th>Discentes (bolsistas e voluntários)</th><th>Docentes</th><th>Técnicos-administrativos</th></tr></thead><tbody><tr><td data-l="Ano">2018</td><td data-l="Apresentações">16</td><td data-l="Discentes (bolsistas e voluntários)">100</td><td data-l="Docentes">25</td><td data-l="Técnicos-administrativos">80</td></tr><tr><td data-l="Ano">2019</td><td data-l="Apresentações">36</td><td data-l="Discentes (bolsistas e voluntários)">120</td><td data-l="Docentes">15</td><td data-l="Técnicos-administrativos">113</td></tr><tr><td data-l="Ano">2022</td><td data-l="Apresentações">51</td><td data-l="Discentes (bolsistas e voluntários)">300</td><td data-l="Docentes">30</td><td data-l="Técnicos-administrativos">80</td></tr><tr><td data-l="Ano">2023</td><td data-l="Apresentações">67</td><td data-l="Discentes (bolsistas e voluntários)">300</td><td data-l="Docentes">35</td><td data-l="Técnicos-administrativos">115</td></tr><tr><td data-l="Ano">2024</td><td data-l="Apresentações">39</td><td data-l="Discentes (bolsistas e voluntários)">500</td><td data-l="Docentes">65</td><td data-l="Técnicos-administrativos">80</td></tr><tr><td data-l="Ano">2025</td><td data-l="Apresentações">47</td><td data-l="Discentes (bolsistas e voluntários)">550</td><td data-l="Docentes">68</td><td data-l="Técnicos-administrativos">82</td></tr><tr><td data-l="Ano">2026</td><td data-l="Apresentações">43</td><td data-l="Discentes (bolsistas e voluntários)">520</td><td data-l="Docentes">204*</td><td data-l="Técnicos-administrativos">—</td></tr></tbody></table></div><p class="note">O total de <b>11.741</b> é o indicado na apresentação; a soma das parcelas exibidas difere desse total — a validar pela diretoria.</p><p class="note">Sem registro em 2020–2021 (COVID-19). O aumento de discentes entre 2022 e 2025 decorre do início da participação do <b>TO Graduado</b>. *Em 2026, o número de docentes está somado ao de técnico-administrativos.</p></div></section>
+<section class="subsec" id="dpa-parcerias"><div class="panelbox"><h3>Parcerias</h3><p class="sub">Contratos e termos de cooperação técnica vigentes com instituições parceiras.</p><p class="sub" style="margin-bottom:10px">Instituições que firmaram contratos ou termos de cooperação técnica com a Unitins (CCA e CPAV), com destaque para <b>Embrapa</b>, <b>Seagro</b>, <b>IFTO</b> e <b>FNDE</b> no período 2018–2026.</p>
+<div class="tags">
+  <span class="tag amber">Embrapa</span><span class="tag amber">Seagro</span><span class="tag amber">IFTO</span><span class="tag amber">FNDE</span>
+  <span class="tag">FAPT</span><span class="tag">CAPES</span><span class="tag">UFT</span><span class="tag">SEDH</span>
+  <span class="tag">SEDUC</span><span class="tag">SEPLAN</span><span class="tag">ATS</span><span class="tag">Barenbrug</span>
+  <span class="tag">DERKA</span>
+</div><p class="note">A apresentação registra ainda outros parceiros com nomes abreviados no gráfico (Banco…, FortGr…, RURA…, Pref. Form…, CISB…, Agrog…).</p></div></section>
+<section class="subsec" id="dpa-orcamento"><div class="panelbox"><h3>Execução orçamentária total</h3><p class="sub">Suprimentos, captação de recursos e o PAC Embrapa em etapas.</p><h4>Suprimentos por ano</h4><div class="tblwrap"><table class="tbl"><thead><tr><th>Ano</th><th>Suprimentos (R$)</th></tr></thead><tbody><tr><td data-l="Ano">2018</td><td data-l="Suprimentos (R$)">6.000,00</td></tr><tr><td data-l="Ano">2019</td><td data-l="Suprimentos (R$)">5.000,00</td></tr><tr><td data-l="Ano">2020</td><td data-l="Suprimentos (R$)">5.000,00</td></tr><tr><td data-l="Ano">2021</td><td data-l="Suprimentos (R$)">6.630,00</td></tr><tr><td data-l="Ano">2022</td><td data-l="Suprimentos (R$)">24.800,00</td></tr><tr><td data-l="Ano">2023</td><td data-l="Suprimentos (R$)">70.363,87</td></tr><tr><td data-l="Ano">2024</td><td data-l="Suprimentos (R$)">83.971,15</td></tr><tr><td data-l="Ano">2025</td><td data-l="Suprimentos (R$)">106.000,00</td></tr><tr><td data-l="Ano">2026</td><td data-l="Suprimentos (R$)">95.000,00</td></tr></tbody></table></div><p class="note">Em 2025, consta ainda o <b>Projeto FAPTO</b>, de <b>R$ 400.000,00</b>.</p><h4>Captação de recursos via parcerias</h4><div class="bar-row"><span class="lab">2023</span><div class="track"><div class="fill light" data-w="2.2"></div></div><span class="val">R$ 50.000,00</span></div>
+<div class="bar-row"><span class="lab">2024</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">R$ 2.243.182,09</span></div>
+<div class="bar-row"><span class="lab">2026</span><div class="track"><div class="fill amber" data-w="7.0"></div></div><span class="val">R$ 158.000,00</span></div><h4>PAC Embrapa — R$ 14,5 milhões em etapas (utilização a partir de 2026)</h4>
+<ul class="indlist">
+  <li><b>1ª etapa:</b> R$ 2.093.312,09</li>
+  <li><b>2ª etapa:</b> R$ 8 milhões</li>
+  <li><b>3ª etapa:</b> R$ 4,5 milhões</li>
+</ul><p class="note">A gestão orçamentária da DPA contempla <b>suprimentos</b>, <b>melhoria da infraestrutura</b> e <b>captação de recursos via parcerias</b>.</p></div></section>
+<section class="subsec" id="dpa-editais"><div class="panelbox"><h3>Editais Agrotins — discentes, docentes e servidores</h3><p class="sub">Vagas, inscritos, selecionados e valores unitários e totais das bolsas Agrotins.</p><h4>Discentes — valor das bolsas Agrotins (2022–2026)</h4><div class="tblwrap"><table class="tbl"><thead><tr><th>Ano</th><th>Valor unitário (R$)</th><th>Valor total em bolsas (R$)</th></tr></thead><tbody><tr><td data-l="Ano">2022</td><td data-l="Valor unitário (R$)">400</td><td data-l="Valor total em bolsas (R$)">20.000</td></tr><tr><td data-l="Ano">2023</td><td data-l="Valor unitário (R$)">400</td><td data-l="Valor total em bolsas (R$)">75.600</td></tr><tr><td data-l="Ano">2024</td><td data-l="Valor unitário (R$)">400</td><td data-l="Valor total em bolsas (R$)">16.000</td></tr><tr><td data-l="Ano">2025</td><td data-l="Valor unitário (R$)">700</td><td data-l="Valor total em bolsas (R$)">56.700</td></tr><tr><td data-l="Ano">2026</td><td data-l="Valor unitário (R$)">800</td><td data-l="Valor total em bolsas (R$)">59.200</td></tr></tbody></table></div><p class="note">Houve <b>redução do número de vagas e aumento do valor da bolsa</b>. Em 2023, a sobra de vagas levou à abertura de editais adicionais: edital 1 — 110 vagas, 53 selecionados; edital 2 — 56 vagas, 27 selecionados; edital 3 — 23 vagas, 17 selecionados.</p><h4>Docentes — valor total de bolsas ofertadas (2024–2026)</h4><div class="bar-row"><span class="lab">2024</span><div class="track"><div class="fill light" data-w="86.7"></div></div><span class="val">R$ 52.000</span></div>
+<div class="bar-row"><span class="lab">2025</span><div class="track"><div class="fill amber" data-w="100.0"></div></div><span class="val">R$ 60.000</span></div>
+<div class="bar-row"><span class="lab">2026</span><div class="track"><div class="fill orange" data-w="100.0"></div></div><span class="val">R$ 60.000</span></div><p class="note">Os editais Agrotins para docentes <b>começaram em 2024</b>, com vagas ofertadas, inscritos e selecionados acompanhados a cada ano.</p><h4>Servidores — bolsas Agrotins</h4><div class="tblwrap"><table class="tbl"><thead><tr><th>Ano</th><th>Nº de servidores</th><th>Valor total (R$)</th></tr></thead><tbody><tr><td data-l="Ano">2023</td><td data-l="Nº de servidores">31</td><td data-l="Valor total (R$)">30.200,00</td></tr><tr><td data-l="Ano">2024</td><td data-l="Nº de servidores">24</td><td data-l="Valor total (R$)">59.350,00</td></tr><tr><td data-l="Ano">2025</td><td data-l="Nº de servidores">39</td><td data-l="Valor total (R$)">71.850,00</td></tr><tr><td data-l="Ano">2026</td><td data-l="Nº de servidores">43</td><td data-l="Valor total (R$)">88.400,00</td></tr></tbody></table></div></div></section>
+<p class="fonte"><b>Fonte:</b> Relatório de indicadores da PROPESP · DPA, 2018–2026.</p>
+</section>
+
+<section class="panel" id="dirpos">
+  <div class="sec-head">
+    <div>
+      <div class="sigla">DIRPOS<span>.</span></div>
+      <h2>Diretoria de Pós-Graduação</h2>
+      <p>Lato sensu, stricto sensu, cooperações MINTER/DINTER e especializações CAPACITO, recursos captados, captação por curso e gestão.</p>
+    </div>
+    <div class="period">Período<b>2018–2026</b></div>
+  </div>
+
+<nav class="subnav" aria-label="Índice da seção"><a href="#dirpos-evolucao">Evolução do lato sensu</a><a href="#dirpos-oferta">Oferta e abertura de cursos</a><a href="#dirpos-historico">Histórico lato sensu</a><a href="#dirpos-recursos">Recursos captados</a><a href="#dirpos-captacao">Captação por curso 2026</a><a href="#dirpos-stricto">Stricto sensu</a><a href="#dirpos-cooperacao">Cooperação e qualificação</a><a href="#dirpos-gestao">Gestão</a></nav>
+<div class="kpis"><div class="kpi hero-kpi"><div class="num">1.833</div><p>matrículas no lato sensu em 2026 — eram 45 em 2018</p><span class="delta">1.649 alunos ativos</span></div><div class="kpi"><div class="num">17</div><p>cursos ofertados/abertos em 2026: 14 autofinanciados + 3 em parceria</p></div><div class="kpi"><div class="num">3.964</div><p>inscrições para 2.397 vagas em 2026</p></div><div class="kpi"><div class="num">R$ 1.278.144<small>,76</small></div><p>de receita do lato sensu em 2026, com evasão de 10,0%</p></div></div>
+<section class="subsec" id="dirpos-evolucao"><div class="panelbox"><h3>Evolução das matrículas lato sensu (2018–2026)</h3><p class="sub">Série anual de matrículas, composição autofinanciados × parcerias e equipe dos cursos.</p><h4>Matrículas lato sensu por ano</h4><div class="bar-row"><span class="lab">2018</span><div class="track"><div class="fill light" data-w="2.5"></div></div><span class="val">45</span></div>
+<div class="bar-row"><span class="lab">2019</span><div class="track"><div class="fill light" data-w="2.0"></div></div><span class="val">0</span></div>
+<div class="bar-row"><span class="lab">2020</span><div class="track"><div class="fill light" data-w="2.2"></div></div><span class="val">41</span></div>
+<div class="bar-row"><span class="lab">2021</span><div class="track"><div class="fill amber" data-w="15.4"></div></div><span class="val">283</span></div>
+<div class="bar-row"><span class="lab">2022</span><div class="track"><div class="fill amber" data-w="13.4"></div></div><span class="val">245</span></div>
+<div class="bar-row"><span class="lab">2023</span><div class="track"><div class="fill orange" data-w="4.1"></div></div><span class="val">75</span></div>
+<div class="bar-row"><span class="lab">2024</span><div class="track"><div class="fill light" data-w="2.0"></div></div><span class="val">0</span></div>
+<div class="bar-row"><span class="lab">2025</span><div class="track"><div class="fill orange" data-w="8.5"></div></div><span class="val">155</span></div>
+<div class="bar-row"><span class="lab">2026</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">1.833</span></div><h4>Composição das matrículas em 2026</h4><div class="bar-row"><span class="lab">Autofinanciados</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">1.566 (85,4%)</span></div>
+<div class="bar-row"><span class="lab">Em parceria</span><div class="track"><div class="fill amber" data-w="17.0"></div></div><span class="val">267 (14,6%)</span></div><p class="note">Total de <b>1.833 matrículas</b>, das quais <b>1.649 ativas</b>.</p><h4>Equipe dos cursos em 2026</h4><div class="kpis c3"><div class="kpi"><div class="num">15</div><p>coordenadores</p></div><div class="kpi"><div class="num">120</div><p>professores</p></div><div class="kpi"><div class="num">44</div><p>tutores EaD</p></div></div></div></section>
+<section class="subsec" id="dirpos-oferta"><div class="panelbox"><h3>Oferta e abertura de cursos lato sensu (2018–2026)</h3><p class="sub">Cursos ofertados e abertos a cada ano, autofinanciados e em parceria.</p><div class="tblwrap"><table class="tbl"><thead><tr><th>Ano</th><th>Cursos ofertados</th><th>Autofinanciados abertos</th><th>Parcerias abertas</th><th>Total abertos</th></tr></thead><tbody><tr><td data-l="Ano">2018</td><td data-l="Cursos ofertados">1</td><td data-l="Autofinanciados abertos">0</td><td data-l="Parcerias abertas">0</td><td data-l="Total abertos">1</td></tr><tr><td data-l="Ano">2019</td><td data-l="Cursos ofertados">0</td><td data-l="Autofinanciados abertos">0</td><td data-l="Parcerias abertas">0</td><td data-l="Total abertos">0</td></tr><tr><td data-l="Ano">2020</td><td data-l="Cursos ofertados">5</td><td data-l="Autofinanciados abertos">0</td><td data-l="Parcerias abertas">1</td><td data-l="Total abertos">2</td></tr><tr><td data-l="Ano">2021</td><td data-l="Cursos ofertados">4</td><td data-l="Autofinanciados abertos">3</td><td data-l="Parcerias abertas">1</td><td data-l="Total abertos">4</td></tr><tr><td data-l="Ano">2022</td><td data-l="Cursos ofertados">6</td><td data-l="Autofinanciados abertos">3</td><td data-l="Parcerias abertas">3</td><td data-l="Total abertos">6</td></tr><tr><td data-l="Ano">2023</td><td data-l="Cursos ofertados">2</td><td data-l="Autofinanciados abertos">2</td><td data-l="Parcerias abertas">0</td><td data-l="Total abertos">2</td></tr><tr><td data-l="Ano">2024</td><td data-l="Cursos ofertados">9</td><td data-l="Autofinanciados abertos">0</td><td data-l="Parcerias abertas">0</td><td data-l="Total abertos">0</td></tr><tr><td data-l="Ano">2025</td><td data-l="Cursos ofertados">4</td><td data-l="Autofinanciados abertos">0</td><td data-l="Parcerias abertas">4</td><td data-l="Total abertos">4</td></tr><tr><td data-l="Ano">2026</td><td data-l="Cursos ofertados">17</td><td data-l="Autofinanciados abertos">14 (82,4%)</td><td data-l="Parcerias abertas">3 (17,6%)</td><td data-l="Total abertos">17</td></tr></tbody></table></div><p class="note">Em 2026, foram <b>17 cursos ofertados</b> e <b>17 abertos</b>: 14 autofinanciados (82,4%) e 3 em parceria (17,6%). Totais conforme a apresentação — em 2020, o total de cursos abertos (2) difere da soma autofinanciados + parcerias (1), divergência a validar pela diretoria.</p></div></section>
+<section class="subsec" id="dirpos-historico"><div class="panelbox"><h3>Pós-graduação lato sensu — oferta, matrículas e conclusões</h3><p class="sub">Tabela histórica completa dos indicadores do lato sensu, de 2018 a 2026.</p><div class="tblwrap"><table class="tbl"><thead><tr><th>Indicador</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr></thead><tbody><tr><td data-l="Indicador">Editais lato sensu publicados</td><td data-l="2018">1</td><td data-l="2019">0</td><td data-l="2020">2</td><td data-l="2021">4</td><td data-l="2022">6</td><td data-l="2023">1</td><td data-l="2024">9</td><td data-l="2025">3</td><td data-l="2026">3</td></tr><tr><td data-l="Indicador">Total de cursos ofertados</td><td data-l="2018">1</td><td data-l="2019">0</td><td data-l="2020">5</td><td data-l="2021">4</td><td data-l="2022">6</td><td data-l="2023">2</td><td data-l="2024">9</td><td data-l="2025">4</td><td data-l="2026">17</td></tr><tr><td data-l="Indicador">Cursos autofinanciados ofertados</td><td data-l="2018">0</td><td data-l="2019">0</td><td data-l="2020">2</td><td data-l="2021">3</td><td data-l="2022">3</td><td data-l="2023">2</td><td data-l="2024">9</td><td data-l="2025">0</td><td data-l="2026">14</td></tr><tr><td data-l="Indicador">Cursos autofinanciados abertos</td><td data-l="2018">0</td><td data-l="2019">0</td><td data-l="2020">0</td><td data-l="2021">3</td><td data-l="2022">3</td><td data-l="2023">2</td><td data-l="2024">0</td><td data-l="2025">0</td><td data-l="2026">14</td></tr><tr><td data-l="Indicador">Cursos em parceria abertos</td><td data-l="2018">0</td><td data-l="2019">0</td><td data-l="2020">1</td><td data-l="2021">1</td><td data-l="2022">3</td><td data-l="2023">0</td><td data-l="2024">0</td><td data-l="2025">4</td><td data-l="2026">3</td></tr><tr><td data-l="Indicador">Total de cursos abertos</td><td data-l="2018">1</td><td data-l="2019">0</td><td data-l="2020">2</td><td data-l="2021">4</td><td data-l="2022">6</td><td data-l="2023">2</td><td data-l="2024">0</td><td data-l="2025">4</td><td data-l="2026">17</td></tr><tr><td data-l="Indicador">Vagas</td><td data-l="2018">45</td><td data-l="2019">0</td><td data-l="2020">140</td><td data-l="2021">295</td><td data-l="2022">270</td><td data-l="2023">80</td><td data-l="2024">405</td><td data-l="2025">160</td><td data-l="2026">2.397</td></tr><tr><td data-l="Indicador">Matrículas</td><td data-l="2018">45</td><td data-l="2019">0</td><td data-l="2020">41</td><td data-l="2021">283</td><td data-l="2022">245</td><td data-l="2023">75</td><td data-l="2024">0</td><td data-l="2025">155</td><td data-l="2026">1.833</td></tr><tr><td data-l="Indicador">Ativos</td><td data-l="2018">0</td><td data-l="2019">0</td><td data-l="2020">0</td><td data-l="2021">29</td><td data-l="2022">217</td><td data-l="2023">0</td><td data-l="2024">0</td><td data-l="2025">148</td><td data-l="2026">1.649</td></tr><tr><td data-l="Indicador">Concluintes</td><td data-l="2018">24</td><td data-l="2019">0</td><td data-l="2020">0</td><td data-l="2021">281</td><td data-l="2022">231</td><td data-l="2023">34</td><td data-l="2024">0</td><td data-l="2025">74</td><td data-l="2026">35</td></tr></tbody></table></div></div></section>
+<section class="subsec" id="dirpos-recursos"><div class="panelbox"><h3>Recursos captados (2018–2026)</h3><p class="sub">Recursos captados pela pós-graduação lato sensu por ano.</p><div class="bar-row"><span class="lab">2024</span><div class="track"><div class="fill light" data-w="10.5"></div></div><span class="val">R$ 133.800,00</span></div>
+<div class="bar-row"><span class="lab">2025</span><div class="track"><div class="fill amber" data-w="10.5"></div></div><span class="val">R$ 133.800,00</span></div>
+<div class="bar-row"><span class="lab">2026</span><div class="track"><div class="fill orange" data-w="100.0"></div></div><span class="val">R$ 1.278.144,76</span></div><p class="note">De 2018 a 2023, o gráfico registra <b>R$ 0,00</b>: até então, a gestão financeira dos cursos era <b>descentralizada</b>, realizada pelo coordenador de cada curso.</p></div></section>
+<section class="subsec" id="dirpos-captacao"><div class="panelbox"><h3>Lato sensu 2026 — captação por curso</h3><p class="sub">Vagas, inscrições, matrículas, alunos ativos, evasão e receita de cada curso em 2026.</p><div class="tblwrap"><table class="tbl"><thead><tr><th>Curso</th><th>Vagas</th><th>Inscrições</th><th>Matrículas</th><th>Ativos</th><th>Evasão (%)</th><th>Receita (R$)</th></tr></thead><tbody><tr><td data-l="Curso">Transtornos do Neurodesenvolvimento</td><td data-l="Vagas">252</td><td data-l="Inscrições">397</td><td data-l="Matrículas">251</td><td data-l="Ativos">251</td><td data-l="Evasão (%)">0,0</td><td data-l="Receita (R$)">300.000,00</td></tr><tr><td data-l="Curso">Direito Civil e Processual Civil</td><td data-l="Vagas">150</td><td data-l="Inscrições">547</td><td data-l="Matrículas">249</td><td data-l="Ativos">233</td><td data-l="Evasão (%)">6,4</td><td data-l="Receita (R$)">201.841,89</td></tr><tr><td data-l="Curso">Orçamento e Gestão Pública (Parceria CAPACITO)</td><td data-l="Vagas">—</td><td data-l="Inscrições">—</td><td data-l="Matrículas">218</td><td data-l="Ativos">215</td><td data-l="Evasão (%)">1,4</td><td data-l="Receita (R$)">—</td></tr><tr><td data-l="Curso">Orçamento e Gestão Pública (EaD)</td><td data-l="Vagas">150</td><td data-l="Inscrições">423</td><td data-l="Matrículas">198</td><td data-l="Ativos">133</td><td data-l="Evasão (%)">32,8</td><td data-l="Receita (R$)">122.386,90</td></tr><tr><td data-l="Curso">Contabilidade e Direito Tributário</td><td data-l="Vagas">150</td><td data-l="Inscrições">412</td><td data-l="Matrículas">141</td><td data-l="Ativos">136</td><td data-l="Evasão (%)">3,5</td><td data-l="Receita (R$)">107.521,74</td></tr><tr><td data-l="Curso">Ciência de Dados</td><td data-l="Vagas">150</td><td data-l="Inscrições">345</td><td data-l="Matrículas">141</td><td data-l="Ativos">135</td><td data-l="Evasão (%)">4,3</td><td data-l="Receita (R$)">128.399,93</td></tr><tr><td data-l="Curso">Auditoria e Compliance</td><td data-l="Vagas">150</td><td data-l="Inscrições">237</td><td data-l="Matrículas">98</td><td data-l="Ativos">89</td><td data-l="Evasão (%)">9,2</td><td data-l="Receita (R$)">70.100,99</td></tr><tr><td data-l="Curso">Saúde Coletiva</td><td data-l="Vagas">150</td><td data-l="Inscrições">364</td><td data-l="Matrículas">68</td><td data-l="Ativos">63</td><td data-l="Evasão (%)">7,4</td><td data-l="Receita (R$)">51.380,14</td></tr><tr><td data-l="Curso">Solos Tropicais e Nutrição de Plantas</td><td data-l="Vagas">150</td><td data-l="Inscrições">180</td><td data-l="Matrículas">68</td><td data-l="Ativos">61</td><td data-l="Evasão (%)">10,3</td><td data-l="Receita (R$)">44.322,36</td></tr><tr><td data-l="Curso">MBA em Gestão e Finanças do Agronegócio</td><td data-l="Vagas">150</td><td data-l="Inscrições">191</td><td data-l="Matrículas">64</td><td data-l="Ativos">53</td><td data-l="Evasão (%)">17,2</td><td data-l="Receita (R$)">48.921,53</td></tr><tr><td data-l="Curso">Políticas Sociais e Direitos Humanos</td><td data-l="Vagas">150</td><td data-l="Inscrições">170</td><td data-l="Matrículas">60</td><td data-l="Ativos">48</td><td data-l="Evasão (%)">20,0</td><td data-l="Receita (R$)">44.164,47</td></tr><tr><td data-l="Curso">Educação Híbrida</td><td data-l="Vagas">150</td><td data-l="Inscrições">254</td><td data-l="Matrículas">52</td><td data-l="Ativos">42</td><td data-l="Evasão (%)">19,2</td><td data-l="Receita (R$)">27.368,88</td></tr><tr><td data-l="Curso">Contabilidade e Direito com Ênfase no Agronegócio</td><td data-l="Vagas">150</td><td data-l="Inscrições">141</td><td data-l="Matrículas">51</td><td data-l="Ativos">44</td><td data-l="Evasão (%)">13,7</td><td data-l="Receita (R$)">35.219,67</td></tr><tr><td data-l="Curso">MBA em Mudanças Climáticas e Sistemas da Terra</td><td data-l="Vagas">150</td><td data-l="Inscrições">105</td><td data-l="Matrículas">50</td><td data-l="Ativos">45</td><td data-l="Evasão (%)">10,0</td><td data-l="Receita (R$)">43.034,40</td></tr><tr><td data-l="Curso">MBA em Comércio Exterior, Direito e Gestão Internacional (Parceria CAPACITO)</td><td data-l="Vagas">45</td><td data-l="Inscrições">—</td><td data-l="Matrículas">49</td><td data-l="Ativos">35</td><td data-l="Evasão (%)">28,6</td><td data-l="Receita (R$)">—</td></tr><tr><td data-l="Curso">Direitos Humanos, Educação e Sociedade</td><td data-l="Vagas">150</td><td data-l="Inscrições">143</td><td data-l="Matrículas">40</td><td data-l="Ativos">34</td><td data-l="Evasão (%)">15,0</td><td data-l="Receita (R$)">27.145,14</td></tr><tr><td data-l="Curso">MBA em Comércio Exterior, Direito e Gestão Internacional (EaD)</td><td data-l="Vagas">150</td><td data-l="Inscrições">55</td><td data-l="Matrículas">35</td><td data-l="Ativos">32</td><td data-l="Evasão (%)">8,6</td><td data-l="Receita (R$)">26.336,72</td></tr></tbody><tfoot><tr><td data-l="Curso">Total</td><td data-l="Vagas">2.397</td><td data-l="Inscrições">3.964</td><td data-l="Matrículas">1.833</td><td data-l="Ativos">1.649</td><td data-l="Evasão (%)">10,0</td><td data-l="Receita (R$)">1.278.144,76</td></tr></tfoot></table></div><p class="note">Nos cursos autofinanciados, a receita corresponde às <b>mensalidades recebidas até outubro de 2026</b>.</p></div></section>
+<section class="subsec" id="dirpos-stricto"><div class="panelbox"><h3>Pós-graduação stricto sensu</h3><p class="sub">Programas em funcionamento, aprovados e em elaboração, com a tabela histórica 2018–2026.</p><div class="kpis c3"><div class="kpi hero-kpi"><div class="num">1</div><p>mestrado em funcionamento</p></div><div class="kpi"><div class="num">2</div><p>mestrados aprovados</p></div><div class="kpi"><div class="num">3</div><p>APCNs em elaboração</p></div></div><div class="cols"><div>
+<h4>Em funcionamento</h4>
+<ul class="indlist">
+  <li><b>Mestrado em Educação Matemática no Tocantins (PPGEMaT)</b> — modalidade acadêmica</li>
+  <li>Indicadores de 2026: <b>20 vagas</b>, <b>27 matrículas</b> e <b>52 alunos ativos</b></li>
+</ul>
+<h4>Aprovados</h4>
+<ul class="indlist">
+  <li>Mestrado Profissional em Ciências e Humanidades da Educação Básica no Cerrado (<b>PROFCER</b>)</li>
+  <li>Mestrado Profissional em Processos e Tecnologias Educacionais (<b>ProfEDUCATEC</b>)</li>
+</ul>
+</div><div>
+<h4>APCNs em elaboração</h4>
+<ul class="indlist">
+  <li>Programa de Pós-Graduação em Direito Ambiental e Sustentabilidade (<b>PPGDAS</b>) — acadêmico</li>
+  <li>Programa de Pós-Graduação em Saúde Única e Comunidade (<b>PPGSUC</b>) — acadêmico</li>
+  <li>Programa de Pós-Graduação em Gestão e Sustentabilidade na Amazônia Legal (<b>PPGGSAM</b>) — profissional</li>
+</ul>
+</div></div><p class="note">Histórico de aprovação de mestrados: <b>2024 — 1</b> · <b>2026 — 2</b>.</p><h4>Indicadores stricto sensu (2018–2026)</h4><div class="tblwrap"><table class="tbl"><thead><tr><th>Indicador</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr></thead><tbody><tr><td data-l="Indicador">Programas em funcionamento</td><td data-l="2018">0</td><td data-l="2019">0</td><td data-l="2020">0</td><td data-l="2021">0</td><td data-l="2022">0</td><td data-l="2023">0</td><td data-l="2024">0</td><td data-l="2025">1</td><td data-l="2026">1</td></tr><tr><td data-l="Indicador">Vagas</td><td data-l="2018">0</td><td data-l="2019">0</td><td data-l="2020">0</td><td data-l="2021">0</td><td data-l="2022">0</td><td data-l="2023">0</td><td data-l="2024">0</td><td data-l="2025">20</td><td data-l="2026">20</td></tr><tr><td data-l="Indicador">Matrículas</td><td data-l="2018">0</td><td data-l="2019">0</td><td data-l="2020">0</td><td data-l="2021">0</td><td data-l="2022">0</td><td data-l="2023">0</td><td data-l="2024">0</td><td data-l="2025">25</td><td data-l="2026">27</td></tr><tr><td data-l="Indicador">Estudantes ativos</td><td data-l="2018">0</td><td data-l="2019">0</td><td data-l="2020">0</td><td data-l="2021">0</td><td data-l="2022">0</td><td data-l="2023">0</td><td data-l="2024">0</td><td data-l="2025">0</td><td data-l="2026">52</td></tr><tr><td data-l="Indicador">Concluintes</td><td data-l="2018">0</td><td data-l="2019">0</td><td data-l="2020">0</td><td data-l="2021">0</td><td data-l="2022">0</td><td data-l="2023">0</td><td data-l="2024">0</td><td data-l="2025">0</td><td data-l="2026">0</td></tr><tr><td data-l="Indicador">APCNs submetidas</td><td data-l="2018">1</td><td data-l="2019">1</td><td data-l="2020">0</td><td data-l="2021">0</td><td data-l="2022">0</td><td data-l="2023">1</td><td data-l="2024">1</td><td data-l="2025">0</td><td data-l="2026">0</td></tr><tr><td data-l="Indicador">Mestrados aprovados</td><td data-l="2018">0</td><td data-l="2019">0</td><td data-l="2020">0</td><td data-l="2021">0</td><td data-l="2022">0</td><td data-l="2023">0</td><td data-l="2024">1</td><td data-l="2025">0</td><td data-l="2026">2</td></tr><tr><td data-l="Indicador">Propostas em elaboração</td><td data-l="2018">0</td><td data-l="2019">0</td><td data-l="2020">0</td><td data-l="2021">0</td><td data-l="2022">0</td><td data-l="2023">0</td><td data-l="2024">0</td><td data-l="2025">0</td><td data-l="2026">3</td></tr></tbody></table></div></div></section>
+<section class="subsec" id="dirpos-cooperacao"><div class="panelbox"><h3>Cooperação e qualificação — vagas e investimentos (2018–2026)</h3><p class="sub">Cooperações MINTER/DINTER e especializações CAPACITO, com público, vagas/matrículas e investimento.</p><div class="tblwrap"><table class="tbl"><thead><tr><th>Ano</th><th>Cooperação</th><th>Tipo</th><th>Público</th><th>Vagas/Matrículas</th><th>Investimento (R$)</th></tr></thead><tbody><tr><td data-l="Ano">2019</td><td data-l="Cooperação">Letras (UFT)</td><td data-l="Tipo">MINTER/DINTER</td><td data-l="Público">Vagas internas</td><td data-l="Vagas/Matrículas">6 vagas</td><td data-l="Investimento (R$)">41.040,00</td></tr><tr><td data-l="Ano">2020</td><td data-l="Cooperação">Desenvolvimento Regional (TCE/TO)</td><td data-l="Tipo">MINTER</td><td data-l="Público">Vagas internas</td><td data-l="Vagas/Matrículas">25 vagas</td><td data-l="Investimento (R$)">450.000,00</td></tr><tr><td data-l="Ano">2021</td><td data-l="Cooperação">Ciências da Saúde (UFT)</td><td data-l="Tipo">MINTER</td><td data-l="Público">Vagas internas</td><td data-l="Vagas/Matrículas">15 vagas</td><td data-l="Investimento (R$)">300.000,00</td></tr><tr><td data-l="Ano">2021</td><td data-l="Cooperação">Ensino de Ciências e Saúde (UFT)</td><td data-l="Tipo">MINTER</td><td data-l="Público">Vagas internas</td><td data-l="Vagas/Matrículas">10 vagas/ano</td><td data-l="Investimento (R$)">0,00</td></tr><tr><td data-l="Ano">2022</td><td data-l="Cooperação">Modelagem Computacional de Sistemas (UFT)</td><td data-l="Tipo">MINTER/DINTER</td><td data-l="Público">Vagas internas</td><td data-l="Vagas/Matrículas">6 vagas</td><td data-l="Investimento (R$)">0,00</td></tr><tr><td data-l="Ano">2022</td><td data-l="Cooperação">Gespol: Governança de Políticas Públicas (UFT)</td><td data-l="Tipo">MINTER</td><td data-l="Público">Vagas internas e externas</td><td data-l="Vagas/Matrículas">38 vagas</td><td data-l="Investimento (R$)">1.312.500,00</td></tr><tr><td data-l="Ano">2024</td><td data-l="Cooperação">Desenvolvimento Regional (UFT)</td><td data-l="Tipo">DINTER</td><td data-l="Público">Vagas internas</td><td data-l="Vagas/Matrículas">3 vagas</td><td data-l="Investimento (R$)">—</td></tr><tr><td data-l="Ano">2026</td><td data-l="Cooperação">Orçamento e Gestão Pública (CAPACITO)</td><td data-l="Tipo">Especialização</td><td data-l="Público">Servidores do Estado</td><td data-l="Vagas/Matrículas">218 matrículas</td><td data-l="Investimento (R$)">—</td></tr><tr><td data-l="Ano">2026</td><td data-l="Cooperação">MBA em Comércio Exterior, Direito e Gestão Internacional (CAPACITO)</td><td data-l="Tipo">Especialização</td><td data-l="Público">Servidores do Estado</td><td data-l="Vagas/Matrículas">49 matrículas, 45 vagas e 35 concluintes</td><td data-l="Investimento (R$)">—</td></tr></tbody></table></div><p class="note">Em 2026, as matrículas são referentes ao <b>CAPACITO</b>. O traço indica investimento sem valor registrado.</p></div></section>
+<section class="subsec" id="dirpos-gestao"><div class="panelbox"><h3>Gestão da pós-graduação (2018–2026)</h3><p class="sub">Editais, normas e resoluções do CONSUNI, criação/alteração de cursos e servidores da diretoria.</p><div class="tblwrap"><table class="tbl"><thead><tr><th>Indicador</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr></thead><tbody><tr><td data-l="Indicador">Editais publicados</td><td data-l="2018">1</td><td data-l="2019">0</td><td data-l="2020">2</td><td data-l="2021">4</td><td data-l="2022">6</td><td data-l="2023">1</td><td data-l="2024">9</td><td data-l="2025">3</td><td data-l="2026">3</td></tr><tr><td data-l="Indicador">Normas / Resoluções CONSUNI</td><td data-l="2018">0</td><td data-l="2019">2</td><td data-l="2020">0</td><td data-l="2021">0</td><td data-l="2022">0</td><td data-l="2023">3</td><td data-l="2024">5</td><td data-l="2025">0</td><td data-l="2026">2</td></tr><tr><td data-l="Indicador">Alteração ou criação de cursos / Res. CONSUNI</td><td data-l="2018">0</td><td data-l="2019">0</td><td data-l="2020">0</td><td data-l="2021">0</td><td data-l="2022">0</td><td data-l="2023">0</td><td data-l="2024">5</td><td data-l="2025">21</td><td data-l="2026">8</td></tr><tr><td data-l="Indicador">Servidores comissionados / temporários</td><td data-l="2018">1</td><td data-l="2019">1</td><td data-l="2020">2</td><td data-l="2021">2</td><td data-l="2022">2</td><td data-l="2023">2</td><td data-l="2024">2</td><td data-l="2025">3</td><td data-l="2026">3</td></tr><tr><td data-l="Indicador">Servidores efetivos</td><td data-l="2018">1</td><td data-l="2019">1</td><td data-l="2020">1</td><td data-l="2021">1</td><td data-l="2022">2</td><td data-l="2023">2</td><td data-l="2024">2</td><td data-l="2025">2</td><td data-l="2026">2</td></tr><tr><td data-l="Indicador">Total de servidores</td><td data-l="2018">2</td><td data-l="2019">2</td><td data-l="2020">3</td><td data-l="2021">3</td><td data-l="2022">4</td><td data-l="2023">4</td><td data-l="2024">4</td><td data-l="2025">5</td><td data-l="2026">5</td></tr></tbody></table></div></div></section>
+<p class="fonte"><b>Fonte:</b> Relatório de indicadores da PROPESP · DIRPOS, 2018–2026, com destaque para 2026.</p>
+</section>
+
+<section class="panel" id="agries">
+  <div class="sec-head">
+    <div>
+      <div class="sigla">AGRIES<span>.</span></div>
+      <h2>Revista Agri-Environmental Sciences</h2>
+      <p>Submissões, artigos publicados, rigor e seletividade, visibilidade e impacto, participação da pós-graduação stricto sensu, Qualis, indexação, trajetória editorial e próximos passos. ISSN 2525-4804.</p>
+    </div>
+    <div class="period">Período<b>2018–2026</b></div>
+  </div>
+
+<nav class="subnav" aria-label="Índice da seção"><a href="#agries-submissoes">Submissões</a><a href="#agries-artigos">Artigos publicados</a><a href="#agries-seletividade">Rigor e seletividade</a><a href="#agries-impacto">Visibilidade e impacto</a><a href="#agries-ppg">Participação de PPGs</a><a href="#agries-qualis">Qualis e indexação</a><a href="#agries-trajetoria">Trajetória editorial</a><a href="#agries-passos">Próximos passos 2027–2028</a></nav>
+<div class="kpis"><div class="kpi hero-kpi"><div class="num">77</div><p>artigos publicados em 2026 — recorde da revista</p><span class="delta">+670% entre 2018 e 2026</span></div><div class="kpi"><div class="num">163</div><p>submissões de manuscritos em 2026</p><span class="delta">+752,6% desde 2021</span></div><div class="kpi"><div class="num">523</div><p>citações no Google Acadêmico — 422 desde 2021</p></div><div class="kpi"><div class="num">B2</div><p>Qualis Periódicos, ciclo 2021–2024</p><span class="delta">h5 = 5 · mediana h5 = 7</span></div></div>
+<section class="subsec" id="agries-submissoes"><div class="panelbox"><h3>Submissões de manuscritos</h3><p class="sub">Crescimento do fluxo de submissões de 2021 a 2026.</p><div class="bar-row"><span class="lab">2021</span><div class="track"><div class="fill light" data-w="11.7"></div></div><span class="val">19</span></div>
+<div class="bar-row"><span class="lab">2022</span><div class="track"><div class="fill light" data-w="13.5"></div></div><span class="val">22</span></div>
+<div class="bar-row"><span class="lab">2023</span><div class="track"><div class="fill amber" data-w="35.6"></div></div><span class="val">58</span></div>
+<div class="bar-row"><span class="lab">2024</span><div class="track"><div class="fill orange" data-w="11.0"></div></div><span class="val">18</span></div>
+<div class="bar-row"><span class="lab">2025</span><div class="track"><div class="fill green" data-w="31.9"></div></div><span class="val">52</span></div>
+<div class="bar-row"><span class="lab">2026</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">163</span></div><p class="note">Crescimento de <b>+752,6%</b> no volume anual de submissões entre 2021 e 2026, com expansão da visibilidade do periódico e de sua atratividade para novos autores e redes de pesquisa. O gráfico registra ainda <b>10 submissões em 2027</b>.</p></div></section>
+<section class="subsec" id="agries-artigos"><div class="panelbox"><h3>Artigos publicados e manuscritos em fluxo</h3><p class="sub">Crescimento da produção editorial de 2018 a 2026.</p><div class="bar-row"><span class="lab">2018</span><div class="track"><div class="fill light" data-w="13.0"></div></div><span class="val">10</span></div>
+<div class="bar-row"><span class="lab">2019</span><div class="track"><div class="fill light" data-w="7.8"></div></div><span class="val">6</span></div>
+<div class="bar-row"><span class="lab">2020</span><div class="track"><div class="fill amber" data-w="20.8"></div></div><span class="val">16</span></div>
+<div class="bar-row"><span class="lab">2021</span><div class="track"><div class="fill amber" data-w="22.1"></div></div><span class="val">17</span></div>
+<div class="bar-row"><span class="lab">2022</span><div class="track"><div class="fill orange" data-w="18.2"></div></div><span class="val">14</span></div>
+<div class="bar-row"><span class="lab">2023</span><div class="track"><div class="fill green" data-w="55.8"></div></div><span class="val">43</span></div>
+<div class="bar-row"><span class="lab">2024</span><div class="track"><div class="fill orange" data-w="14.3"></div></div><span class="val">11</span></div>
+<div class="bar-row"><span class="lab">2025</span><div class="track"><div class="fill amber" data-w="39.0"></div></div><span class="val">30</span></div>
+<div class="bar-row"><span class="lab">2026</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">77</span></div><p class="note">Crescimento de <b>+670%</b> nas publicações entre 2018 (10 artigos) e 2026 (recorde de <b>77 artigos</b>). Manuscritos em fluxo editorial: <b>16 em 2026</b> e <b>10 em 2027</b> no gráfico; o destaque da apresentação menciona <b>20 artigos em fluxo ativo em 2026</b>. Esse contingente dá perenidade às próximas edições e consolida a AGRIES no estrato <b>B2 do Qualis/CAPES</b>.</p><p class="note">Em 2024, a Editora Executiva da AGRIES esteve em <b>licença-maternidade</b>, retornando às atividades em setembro daquele ano.</p></div></section>
+<section class="subsec" id="agries-seletividade"><div class="panelbox"><h3>Rigor e seletividade</h3><p class="sub">Evolução das taxas de aprovação e rejeição no fluxo editorial, de 2021 a 2026.</p><div class="tblwrap"><table class="tbl"><thead><tr><th>Ano</th><th>Taxa de aprovação</th><th>Taxa de rejeição</th></tr></thead><tbody><tr><td data-l="Ano">2021</td><td data-l="Taxa de aprovação">89,5%</td><td data-l="Taxa de rejeição">10,5%</td></tr><tr><td data-l="Ano">2022</td><td data-l="Taxa de aprovação">64,0%</td><td data-l="Taxa de rejeição">36,0%</td></tr><tr><td data-l="Ano">2023</td><td data-l="Taxa de aprovação">74,0%</td><td data-l="Taxa de rejeição">26,0%</td></tr><tr><td data-l="Ano">2024</td><td data-l="Taxa de aprovação">61,0%</td><td data-l="Taxa de rejeição">39,0%</td></tr><tr><td data-l="Ano">2025</td><td data-l="Taxa de aprovação">57,7%</td><td data-l="Taxa de rejeição">32,7%</td></tr><tr><td data-l="Ano">2026*</td><td data-l="Taxa de aprovação">47,2%</td><td data-l="Taxa de rejeição">42,9%</td></tr></tbody></table></div><p class="note">Tendência clara de consolidação acadêmica: a taxa de aprovação caiu de <b>89% (2021)</b> para cerca de <b>43% (2026*)</b> e a de rejeição subiu de <b>11%</b> para <b>43%</b> no mesmo período, indicando amadurecimento dos critérios de revisão por pares e elevação do nível qualitativo do periódico. *O fluxo de 2026 está em andamento — dados parciais acumulados. O texto do slide cita aprovação de 43% em 2026, enquanto o gráfico indica 47,2% — ambos conforme a apresentação, a validar.</p></div></section>
+<section class="subsec" id="agries-impacto"><div class="panelbox"><h3>Visibilidade e impacto</h3><p class="sub">Crescimento da visibilidade científica no Google Acadêmico e índices de impacto.</p><h4>Citações no Google Acadêmico por ano</h4><div class="bar-row"><span class="lab">2018</span><div class="track"><div class="fill light" data-w="15.9"></div></div><span class="val">13</span></div>
+<div class="bar-row"><span class="lab">2019</span><div class="track"><div class="fill light" data-w="22.0"></div></div><span class="val">18</span></div>
+<div class="bar-row"><span class="lab">2020</span><div class="track"><div class="fill amber" data-w="54.9"></div></div><span class="val">45</span></div>
+<div class="bar-row"><span class="lab">2021</span><div class="track"><div class="fill amber" data-w="59.8"></div></div><span class="val">49</span></div>
+<div class="bar-row"><span class="lab">2022</span><div class="track"><div class="fill orange" data-w="69.5"></div></div><span class="val">57</span></div>
+<div class="bar-row"><span class="lab">2023</span><div class="track"><div class="fill green" data-w="98.8"></div></div><span class="val">81</span></div>
+<div class="bar-row"><span class="lab">2024</span><div class="track"><div class="fill green" data-w="93.9"></div></div><span class="val">77</span></div>
+<div class="bar-row"><span class="lab">2025</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">82</span></div>
+<div class="bar-row"><span class="lab">2026*</span><div class="track"><div class="fill " data-w="87.8"></div></div><span class="val">72*</span></div><div class="kpis"><div class="kpi hero-kpi"><div class="num">523</div><p>citações no Google Acadêmico</p></div><div class="kpi"><div class="num">422</div><p>citações registradas desde 2021</p></div><div class="kpi"><div class="num">h5 = 5</div><p>índice h5</p></div><div class="kpi"><div class="num">7</div><p>mediana h5</p></div></div><p class="note">Os totais de <b>523 citações</b> e <b>422 desde 2021</b> são os destaques da apresentação; a soma dos valores anuais do gráfico difere desses totais — a validar pela revista.</p><p class="note">*Dados parciais de 2026. A conquista do <b>índice h5</b> é recente: até 2025, a revista não tinha o quantitativo mínimo de 100 artigos publicados nos últimos cinco anos. Índices de impacto consolidados conforme a apresentação: índice h (32,4%), índice i10 (35,1%), mediana h5 (18,9%) e índice h5 (13,5%).</p></div></section>
+<section class="subsec" id="agries-ppg"><div class="panelbox"><h3>Participação da pós-graduação stricto sensu</h3><p class="sub">Crescimento da participação de pesquisadores vinculados a programas de pós-graduação (PPGs).</p><div class="cols"><div>
+<h4>Autores com vínculo a PPG</h4><div class="bar-row"><span class="lab">2025</span><div class="track"><div class="fill light" data-w="49.3"></div></div><span class="val">33</span></div>
+<div class="bar-row"><span class="lab">2026</span><div class="track"><div class="fill " data-w="100.0"></div></div><span class="val">67</span></div><p class="note">Crescimento de <b>+103,0%</b>.</p></div><div>
+<h4>Artigos com autores vinculados a PPG</h4><div class="bar-row"><span class="lab">2025</span><div class="track"><div class="fill light" data-w="15.0"></div></div><span class="val">6</span></div>
+<div class="bar-row"><span class="lab">2026</span><div class="track"><div class="fill amber" data-w="100.0"></div></div><span class="val">40</span></div><p class="note">Crescimento de <b>+566,7%</b>.</p></div></div></div></section>
+<section class="subsec" id="agries-qualis"><div class="panelbox"><h3>Evolução do Qualis e bases indexadas</h3><p class="sub">Classificação no Qualis Periódicos por ciclo de avaliação e indexação da revista.</p><div class="steps" aria-label="Evolução do Qualis: C no ciclo 2013–2016, B4 em 2017–2020 e B2 em 2021–2024">
+  <span class="step">C<small>ciclo 2013–2016</small></span><span class="arrow">→</span>
+  <span class="step">B4<small>ciclo 2017–2020</small></span><span class="arrow">→</span>
+  <span class="step last">B2<small>ciclo 2021–2024</small></span>
+</div><p class="note">Evolução consistente: da faixa <b>C (2013–2016)</b> para <b>B2 (2021–2024)</b>, consolidando o avanço da qualidade editorial e científica da AGRIES. Fonte dos dados: avaliação quadrienal Qualis Periódicos, extraídos da Plataforma Sucupira.</p><h4>Bases de dados indexadas</h4><div class="tags">
+  <span class="tag">ABEC Brasil</span><span class="tag">DOAJ</span><span class="tag">DOI</span>
+  <span class="tag">CAPES Periódicos</span><span class="tag">AGRIS (FAO) — data provider 2026</span>
+  <span class="tag">Crossref</span><span class="tag">Diadorim</span><span class="tag">Google Scholar</span>
+  <span class="tag">Miguilim</span><span class="tag">Latindex</span>
+</div></div></section>
+<section class="subsec" id="agries-trajetoria"><div class="panelbox"><h3>Trajetória editorial da AGRIES</h3><p class="sub">Publicações e edições especiais de 2023 a 2026.</p><ul class="indlist">
+  <li><b>Edição Especial de 2023</b> — 30 anos de iniciação científica e tecnológica na Unitins, com ênfase em Ciências Agrárias e Biodiversidade</li>
+  <li><b>Edição Especial de 2025</b> — Iniciação científica e tecnológica na Amazônia Legal: avanços em Ciências Agrárias e Biodiversidade</li>
+  <li><b>Edição Contínua de 2026</b></li>
+  <li><b>Edição Especial I de 2026</b> (Agrotins 2026) — Agronegócio e desenvolvimento regional: biodiversidade, produção e sustentabilidade</li>
+  <li><b>Edição Especial II de 2026</b> (4ª Semana de Ciência, Tecnologia, Inovação e Extensão) — Iniciação científica e tecnológica na Amazônia Legal II, com ênfase em Ciências Agrárias e Biodiversidade</li>
+</ul><p class="note">Revista Agri-Environmental Sciences — <b>ISSN 2525-4804</b>.</p></div></section>
+<section class="subsec" id="agries-passos"><div class="panelbox"><h3>Próximos passos: da expansão à excelência editorial</h3><p class="sub">Estratégia de consolidação da Revista AGRIES para 2027–2028.</p><ul class="indlist">
+  <li><b>1. Qualidade científica e rigor editorial</b> — aprimorar a triagem técnica, metodológica e estatística; fortalecer a avaliação por pares, com pareceristas qualificados e maior diversidade institucional; assegurar integridade científica, transparência e qualidade nas boas práticas editoriais</li>
+  <li><b>2. Inserção na pós-graduação e na Amazônia Legal</b> — ampliar a articulação com os PPGs da região; atrair artigos de pesquisadores, docentes, discentes e egressos; reduzir a endogenia e ampliar a diversidade de instituições e estados; consolidar a AGRIES como periódico de referência em Ciências Agrárias e Ambientais na Amazônia Legal</li>
+  <li><b>3. Indexação e visibilidade científica</b> — avançar na preparação dos requisitos para candidatura à SciELO; fortalecer a presença e a qualidade dos metadados nas bases e diretórios; ampliar a visibilidade e estimular circulação e citação; monitorar indicadores bibliométricos, incluindo h5 e mediana h5</li>
+  <li><b>4. Internacionalização</b> — ampliar a publicação de artigos em inglês; atrair autores, editores e pareceristas de outras regiões do Brasil e do exterior; estimular redes de colaboração e ampliar a internacionalização do conselho editorial</li>
+  <li><b>5. Sustentabilidade e apoio institucional</b> — garantir equipe editorial, carga horária e suporte técnico compatíveis com a demanda; prever recursos para revisão, tradução, diagramação, XML e manutenção dos processos editoriais; estabelecer planejamento anual, metas e monitoramento com apoio da PROPESP</li>
+</ul><p class="note">Na nova avaliação da CAPES, o foco passa a ser a <b>qualidade e o mérito dos artigos científicos</b>, e não apenas a classificação do periódico — a AGRIES precisa consolidar-se como veículo reconhecido pela qualidade editorial, integridade científica, visibilidade e relevância de sua produção.</p></div></section>
+<p class="fonte"><b>Fonte:</b> Relatório de indicadores da PROPESP · Revista AGRIES, 2018–2026.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span class="footlogo"><img src="data:image/png;base64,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" alt="Logo da Unitins"></span><br>
+      <b>PROPESP · Unitins</b>
+      <p>Pró-Reitoria de Pesquisa e Pós-Graduação — DFIC, DPI, DPA, DIRPOS e Revista AGRIES.<br>Fonte: Relatório de indicadores da PROPESP.</p>
+    </div>
+    <div class="aviso">Protótipo — dados conforme Relatório de Indicadores da PROPESP, sujeitos a validação pelas diretorias antes da publicação.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('section.panel'));
+
+  function animateBars(panel){
+    var fills = panel.querySelectorAll('.fill');
+    fills.forEach(function(f){ f.style.width = '0%'; });
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        fills.forEach(function(f){ f.style.width = f.getAttribute('data-w') + '%'; });
+      });
+    });
+  }
+
+  function show(id, scroll){
+    panels.forEach(function(p){ p.classList.toggle('active', p.id === id); });
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.getAttribute('data-target') === id ? 'true' : 'false'); });
+    var panel = document.getElementById(id);
+    if(panel) animateBars(panel);
+    if(scroll){
+      var bar = document.querySelector('.tabsbar');
+      var y = bar.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo({top: y, behavior: 'smooth'});
+    }
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ show(t.getAttribute('data-target'), false); });
+  });
+  document.querySelectorAll('[data-goto]').forEach(function(b){
+    b.addEventListener('click', function(){ show(b.getAttribute('data-goto'), true); });
+  });
+
+  function norm(s){
+    return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+  var form = document.getElementById('busca');
+  var input = document.getElementById('busca-input');
+  var msg = document.getElementById('busca-msg');
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var q = norm(input.value.trim());
+    msg.style.display = 'none';
+    if(!q) return;
+    var secs = Array.prototype.slice.call(document.querySelectorAll('.subsec'));
+    var hit = null;
+    for(var i = 0; i < secs.length; i++){
+      if(norm(secs[i].textContent).indexOf(q) !== -1){ hit = secs[i]; break; }
+    }
+    if(!hit){
+      msg.textContent = 'Nenhum indicador encontrado para "' + input.value.trim() + '".';
+      msg.style.display = 'block';
+      return;
+    }
+    var panel = hit.closest('section.panel');
+    if(panel) show(panel.id, false);
+    setTimeout(function(){
+      hit.scrollIntoView({behavior: 'smooth', block: 'start'});
+      hit.classList.add('flash');
+      setTimeout(function(){ hit.classList.remove('flash'); }, 2200);
+    }, 60);
+  });
+
+  show('geral', false);
+})();
+</script>
+</body>
+</html>
